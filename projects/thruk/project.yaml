@@ -1,0 +1,5 @@
+repo: https://github.com/sni/thruk#master
+primary_contact: security@thruk.org
+homepage: https://www.thruk.org
+disabled: false
+dockerfile: .ci/oss-scanner/Dockerfile
