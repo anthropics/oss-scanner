@@ -1,0 +1,13 @@
+repo: 'https://github.com/OpenSC/OpenSC'
+primary_contact: "frankmorgner@gmail.com"
+auto_ccs:
+  - "martin.paljak@gmail.com"
+  - "viktor.tarasov@gmail.com"
+  - "ludovic.rousseau@gmail.com"
+  - "jakuje@gmail.com"
+homepage: "https://github.com/OpenSC/OpenSC/"
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
