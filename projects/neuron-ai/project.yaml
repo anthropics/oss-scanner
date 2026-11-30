@@ -2,7 +2,7 @@
 # Applications built on it hand untrusted user input and model output to tools that read and write files,
 # run shell commands, query databases and fetch URLs, so its guards are security boundaries.
 repo: https://github.com/neuron-core/neuron-ai
-primary_contact: valerio@neuron-ai.dev
+primary_contact: support@inspector.dev
 homepage: https://docs.neuron-ai.dev
 output_format:
   email:
