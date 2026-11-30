@@ -22,9 +22,9 @@ ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/relea
 RUN install-php-extensions bcmath gd intl pdo_mysql zip opcache
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
-# Node for the asset build (PrestaShop's docker-compose.yml uses Node 20).
-COPY --from=node:20-trixie-slim /usr/local/bin/node /usr/local/bin/node
-COPY --from=node:20-trixie-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
+# Node for the asset build (PrestaShop's docker-compose.yml uses Node 20.19).
+COPY --from=node:20.19-trixie-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:20.19-trixie-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 
 # Production-like PHP: errors are logged, not shown; OPcache picks up edited files immediately so a patch can be checked
@@ -63,7 +63,8 @@ RUN setpriv --reuid=www-data --regid=www-data --init-groups env HOME=/tmp sh -c 
       'composer install --no-dev --optimize-autoloader --no-progress && ./tools/assets/build.sh all --force'
 
 # Seed restricted accounts for access-control reproductions: one employee per default non-SuperAdmin profile and two
-# customers. Passwords follow the pattern OssScanner-<login>1!.
+# customers. Passwords follow the pattern OssScanner-<login>1!. They are fixed, not random, because reproducers and
+# threat_model.md rely on them; the image only runs inside the scanner's sandbox and is never exposed.
 COPY <<'EOF' /usr/local/share/prestashop/seed-accounts.php
 <?php
 require '/src/config/config.inc.php';
@@ -114,7 +115,7 @@ RUN printf '%s\n' '<?php' "define('_PS_MODE_DEV_', false);" > config/defines_cus
          --domain=127.0.0.1 --db_server=127.0.0.1 --db_name=prestashop --db_user=prestashop --db_password=prestashop \
          --prefix=ps_ --name="OSS Scanner PrestaShop" --country=us --language=en \
          --firstname=Admin --lastname=Scanner --email=admin@example.com --password='OssScanner-admin1!' \
-         --newsletter=0 --send_email=0 --ssl=0 --rewrite=1 --fixtures=1 \
+         --ssl=0 --rewrite=1 --fixtures=1 \
     && setpriv --reuid=www-data --regid=www-data --init-groups php /usr/local/share/prestashop/seed-accounts.php \
     && ps-console prestashop:config set PS_MAIL_METHOD --value 3 \
     && rm -rf var/cache/* \
