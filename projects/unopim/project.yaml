@@ -1,0 +1,10 @@
+# UnoPim is an open-source Laravel PIM: authenticated admin panel, REST API,
+# CSV/XLSX import and export, media uploads, webhooks and AI integrations.
+repo: https://github.com/unopim/unopim#3.x
+primary_contact: support@webkul.com
+homepage: https://unopim.com
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
