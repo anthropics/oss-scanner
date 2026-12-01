@@ -25,6 +25,39 @@ Adjust severity to concrete prerequisites, attacker capabilities, deployment ass
 
 ## Audit environment
 
-The checkout is at /src. Node.js 24 and npm workspace dependencies are installed; npm run build compiles the project. Use package-local Vitest tests and minimal local peer fixtures; use loopback sockets where needed. Browser E2E dependencies are prepared separately in e2e/. The scanner is offline after image construction: do not require external services, fresh npm downloads, or external interoperability fixtures. Optional upstream submodule and native interop harnesses are not prebuilt by this image. Prefer reproducible local tests of the first-party implementation.
+The checkout is at /src. Node.js 24, npm workspace dependencies, compiled first-party packages, browser E2E dependencies and Chromium/Firefox are prepared during the Docker build. WPT and mediasoup fixtures are initialized at their recorded submodule revisions. The pinned BoringSSL DTLS peer, Pion Go peers and a legacy werift release are prepared locally. The Dockerfile does not execute a particular test suite; choose tests according to the finding.
+
+Examples of test commands from /src (use narrower Vitest filters where useful):
+
+```sh
+# All workspace test scripts; some suites need local browser or socket fixtures.
+npm run test:small
+npm run test:node-ts
+npm run test --workspace packages/dtls
+npm run test --workspace packages/ice
+npm run test --workspace packages/ice-server
+npm run test --workspace packages/rtp
+npm run test --workspace packages/sctp
+npm run test --workspace packages/webrtc
+
+# Browser interoperability: dependencies and browser binaries are already present.
+npm run ci:silent --prefix e2e
+npm run firefox:ci --prefix e2e
+npm run ci:silent --prefix packages/rtp/browser-e2e
+npm run ci:silent --prefix examples/e2e
+npm run ci:silent --prefix examples/turn-loopback/chrome-e2e
+
+# Native/pinned interoperability (explicit opt-in).
+WERIFT_REQUIRE_BORINGSSL=1 WERIFT_BORINGSSL_ENFORCE_PIN=1 npm run test:boringssl --workspace packages/dtls
+WERIFT_PION_ICE_AGENT=/src/packages/ice/tools/pion-ice-agent/pion-ice-agent npm run test:pion-ice-agent --workspace packages/webrtc
+WERIFT_PION_SPED=/src/packages/ice/tools/pion-sped/pion-sped npm run test:pion-sped --workspace packages/ice
+WERIFT_PION_WEBRTC_SPED=/src/packages/webrtc/tools/pion-webrtc-sped/pion-webrtc-sped npm run test:pion-webrtc-sped --workspace packages/webrtc
+WERIFT_LEGACY_RELEASE=/opt/werift-legacy/node_modules/werift npm run test:legacy-werift --workspace packages/webrtc
+npm run test:interop --prefix integration/werift-mediasoup-interop
+npm run test:browser --prefix integration/werift-mediasoup-interop
+npm run wpt
+```
+
+The scanner has no external network access after setup. Use loopback sockets, in-process peers and local media fixtures. Avoid commands that require external signaling, public STUN/TURN servers, a Docker daemon (including the Pion TURN Docker Compose helper), or privileged network namespaces. For scripts that try to reinstall npm dependencies, prefer their underlying local test entry points, or use npm's offline mode. Prebuilt fixtures are interoperability references, not audit targets. The listed commands are entry points, not a claim that every suite has passed offline.
 
 Out of scope: theoretical dependency-only findings without demonstrated first-party impact, production third-party targets, application-specific authorization outside the library contract, and test/example-only behavior unless it affects real library consumers.
