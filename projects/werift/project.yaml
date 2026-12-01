@@ -1,0 +1,9 @@
+repo: https://github.com/shinyoshiaki/werift-webrtc#develop
+primary_contact: shinyoshiaki2012@gmail.com
+homepage: https://github.com/shinyoshiaki/werift-webrtc
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+disabled: false
