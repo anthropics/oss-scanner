@@ -62,8 +62,14 @@ Less important: the `Installer` web flow before installation is complete
   `phpunit.xml`, e.g. "Admin Feature Test", "Api Feature Test",
   "DataTransfer Unit Test"). Admin feature tests show how to log in and hit
   routes as users with limited roles.
-- App: `php artisan serve --host=127.0.0.1 --port=8000`; create an admin with
-  `php artisan unopim:user:create`.
+- App: `php artisan serve --host=127.0.0.1 --port=8000`. The demo data
+  includes five users with limited custom roles (`catalog.manager@`,
+  `content@`, `merchandiser@`, `compliance@`, `integration@example.com`,
+  password `demo1234`), useful for testing ACL boundaries. Create a
+  full-access administrator with `php artisan unopim:user:create --admin
+  --name=Scanner --email=scanner-admin@example.com --password=admin123
+  --ui_locale=en_US --timezone=UTC -n`; without `--admin` the same command
+  creates a user with a limited custom role.
 - A Pest feature test that logs in as a user with a limited role and sends a
   request with `$this->get()`/`$this->post()`/`$this->json()` is the preferred
   reproducer.
