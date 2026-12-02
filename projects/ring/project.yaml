@@ -1,0 +1,10 @@
+repo: https://github.com/kemeter/ring#main
+primary_contact: security+ring@kemeter.io
+homepage: https://github.com/kemeter/ring
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: low
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
