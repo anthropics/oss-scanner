@@ -1,0 +1,8 @@
+# The Xen Project hypervisor and its toolstack.
+# staging is the development branch that patches are written against.
+repo: https://xenbits.xenproject.org/git-http/xen.git#staging
+
+# The Xen Project Security Team.
+primary_contact: security@xenproject.org
+
+homepage: https://xenproject.org
