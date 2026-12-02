@@ -1,4 +1,4 @@
-# p4-mothership is a Claude Code plugin marketplace. Its code is POSIX sh scripts that need sh and git alone, so
+# p4-mothership is a Claude Code plugin marketplace. Its code is POSIX sh scripts that need sh, awk and git alone, so
 # there is nothing to compile: the build installs what the scripts and their tests use and runs the tests.
 FROM debian:bookworm
 ENV DEBIAN_FRONTEND=noninteractive
@@ -22,7 +22,10 @@ RUN find . -path ./.git -prune -o \( -name marketplace.json -o -name plugin.json
 
 # Each plugin's test builds every repository it reads or writes in a temporary directory and asks the network
 # nothing. A failing test does not abort the build.
-RUN for t in lbiza/tests/*/*.test.sh; do \
+# The tests are found by name, so the build does not depend on the folder they are kept in.
+RUN tests=$(find . -path ./.git -prune -o -name '*.test.sh' -print | sort); \
+    [ -n "$tests" ] || { echo "no *.test.sh found"; exit 1; }; \
+    for t in $tests; do \
       echo "== $t"; \
       sh "$t" || echo "WARNING: $t reported failures"; \
     done
