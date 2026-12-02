@@ -1,0 +1,15 @@
+repo: https://github.com/swellchat/swell-protocol#main
+
+primary_contact: hello@jijilabsdigital.com
+
+homepage: https://getswell.org/
+
+threat_model: docs/THREAT-MODEL.md
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
