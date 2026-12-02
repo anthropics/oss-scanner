@@ -1,0 +1,9 @@
+repo: https://github.com/ezexe/p4#main
+primary_contact: elimdadia@gmail.com
+homepage: https://ezexe.github.io/p4/
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+disabled: false
