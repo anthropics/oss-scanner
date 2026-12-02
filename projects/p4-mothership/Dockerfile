@@ -1,10 +1,10 @@
-# p4-mothership is a Claude Code plugin marketplace. Its code is POSIX sh scripts that need sh, awk and git alone, so
+# p4-mothership is a Claude Code plugin marketplace. Its code is POSIX sh scripts that need sh, awk, git and curl, so
 # there is nothing to compile: the build installs what the scripts and their tests use and runs the tests.
 FROM debian:bookworm
 ENV DEBIAN_FRONTEND=noninteractive
 # sh is dash here, as it is on the project's CI. jq and python3 are for reading the JSON manifests and hooks.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      ca-certificates git jq python3 \
+      ca-certificates curl git jq python3 \
     && rm -rf /var/lib/apt/lists/*
 
 # The tests make commits in repositories they build in temporary directories.
