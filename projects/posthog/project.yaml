@@ -8,5 +8,7 @@ homepage: https://posthog.com
 
 disabled: false
 
-# The Dockerfile, threat_model.md, report_guidelines.md and patch_guidelines.md are next to this file,
-# so dockerfile:, threat_model:, report_guidelines: and patch_guidelines: are omitted.
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
