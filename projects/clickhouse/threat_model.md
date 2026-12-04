@@ -84,7 +84,8 @@ The image does not build ClickHouse from source (it takes hours); it contains th
   `git -C /src diff $(cat /opt/clickhouse/COMMIT) HEAD -- <path>` that the code you report on is the same in both.
 - The binaries are stripped of debug info to keep the image small: sanitizer reports and stack traces show function
   names, but not file names and lines.
-- The git history in `/src` covers only the last 14 days (`git log` stops at a shallow boundary).
+- The git history in `/src` is shallow: it goes back about 14 days before the scanned commit, and less along
+  merges whose other parent is older (`git log` stops at a shallow boundary).
 - The submodules under `/src/contrib/` are not checked out, to keep the image small;
   `git -C /src submodule status` names the version of each third-party library.
 

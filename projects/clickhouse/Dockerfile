@@ -9,7 +9,7 @@
 #   /opt/clickhouse/COMMIT                 the commit those binaries were built from; compare with `git -C /src rev-parse HEAD`
 # `clickhouse` on PATH is the release build.
 #
-# The image is kept small: the git history at /src is only the last 14 days (the full history is about 16 GB), the
+# The image is kept small: the git history at /src covers about 14 days (the full history is about 16 GB), the
 # submodules (contrib/) are not checked out, and the binaries are stripped of debug info (from 13 GB to 3 GB; stack
 # traces keep function names, but not file names and lines).
 FROM ubuntu:24.04
@@ -29,13 +29,14 @@ ENV LLVM_SYMBOLIZER_PATH=/usr/bin/llvm-symbolizer-18 \
     UBSAN_OPTIONS=print_stacktrace=1
 
 # scanner contract: the checkout lives inside the image, at /src
-# The working tree is copied without .git; the history is a shallow clone of the last 14 days of the checkout's own
-# .git, so /src is at exactly the scanned commit.
+# The working tree is copied without .git; the history is a shallow clone of the checkout's own .git, back to 14 days
+# before the scanned commit (not before today, so that an older commit builds too), so /src is at exactly the scanned
+# commit.
 COPY --exclude=.git . /src
 WORKDIR /src
 RUN --mount=type=bind,source=.git,target=/tmp/history \
     git config --global --add safe.directory '*' \
-    && git clone --quiet --bare --single-branch --shallow-since="14 days ago" file:///tmp/history /src/.git \
+    && git clone --quiet --bare --single-branch --shallow-since="$(( $(git -C /tmp/history log -1 --format=%ct) - 14 * 86400 ))" file:///tmp/history /src/.git \
     && git -C /src config core.bare false \
     && git -C /src remote set-url origin https://github.com/ClickHouse/ClickHouse.git \
     && git -C /src reset --quiet \
@@ -44,9 +45,11 @@ RUN --mount=type=bind,source=.git,target=/tmp/history \
 # Find the CI binaries for the scanned commit. Each master commit has a report, result_masterci.json, whose build jobs
 # either built the binary (status OK, the link points at it) or reused it from an earlier run with the same sources
 # (status SKIPPED, the link points at the report of that run, possibly a merge queue run). Walk the first-parent history
-# from HEAD to the first commit for which both binaries exist. Each binary is self-extracting: it is unpacked by its
-# first run and stripped in the same step, so the image does not keep the compressed or the unstripped copy.
-RUN <<'EOF' python3 -I -
+# from HEAD to the first commit for which both binaries exist. It searches the full history of the checkout: in the
+# shallow history at /src, a merge with a parent older than the cutoff loses all its parents. Each binary is
+# self-extracting: it is unpacked by its first run and stripped in the same step, so the image does not keep the
+# compressed or the unstripped copy.
+RUN --mount=type=bind,source=.git,target=/tmp/history <<'EOF' python3 -I -
 import json, os, re, subprocess, sys, urllib.error, urllib.parse, urllib.request
 
 REPORTS = "https://s3.amazonaws.com/clickhouse-test-reports"
@@ -100,8 +103,9 @@ def exists(url):
         raise
 
 
-head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-for sha in subprocess.check_output(["git", "rev-list", "--first-parent", "-n", "300", "HEAD"], text=True).split():
+GIT = ["git", "-C", "/tmp/history"]
+head = subprocess.check_output([*GIT, "rev-parse", "HEAD"], text=True).strip()
+for sha in subprocess.check_output([*GIT, "rev-list", "--first-parent", "-n", "300", "HEAD"], text=True).split():
     result = report("master", sha, "MasterCI")
     if not result:
         continue
@@ -121,7 +125,7 @@ for kind, url in urls.items():
     subprocess.run(["llvm-strip-18", "--strip-debug", path], check=True)
 with open("/opt/clickhouse/COMMIT", "w") as file:
     file.write(sha + "\n")
-behind = subprocess.check_output(["git", "rev-list", "--count", f"{sha}..{head}"], text=True).strip()
+behind = subprocess.check_output([*GIT, "rev-list", "--count", f"{sha}..{head}"], text=True).strip()
 print(f"binaries are from {sha}; HEAD {head} is {behind} commits ahead of it")
 EOF
 
