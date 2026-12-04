@@ -1,5 +1,8 @@
 repo: https://github.com/geosolutions-it/MapStore2#master
 primary_contact: infosec@geosolutionsgroup.com
+auto_ccs:
+  - lorenzo.natali@geosolutionsgroup.com
+  - tobia.dipisa@geosolutionsgroup.com
 homepage: https://mapstore.geosolutionsgroup.com
 # Reports go to the repository's private vulnerability reporting, where we triage advisories.
 output_format:
