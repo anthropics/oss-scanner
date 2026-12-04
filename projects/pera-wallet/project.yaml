@@ -1,0 +1,9 @@
+repo: https://github.com/perawallet/pera-react-native#main
+primary_contact: security@perawallet.app
+homepage: https://perawallet.app
+disabled: false
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: high
