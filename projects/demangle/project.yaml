@@ -1,0 +1,13 @@
+# demangle: a pure-Python demangler for C++, Rust, Swift, D, MSVC and other symbol schemes,
+# used by reverse-engineering tools on names from untrusted binaries.
+repo: https://github.com/r0ny123/demangle#main
+primary_contact: rony_123@pm.me
+homepage: https://r0ny123.github.io/demangle/
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: high
+disabled: false
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
