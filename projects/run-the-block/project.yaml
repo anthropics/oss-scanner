@@ -1,0 +1,9 @@
+repo: https://github.com/EversonAlijaya/run-the-block-cunyai#main
+primary_contact: alijayaeverson@gmail.com
+homepage: https://map-production-fa049268.up.railway.app
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+disabled: false
