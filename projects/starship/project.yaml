@@ -5,6 +5,6 @@ disabled: false
 
 output_format:
   email:
-    min_severity: low
+    min_severity: none
   github_security_advisory:
     min_severity: low
