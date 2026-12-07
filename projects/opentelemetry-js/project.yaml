@@ -1,4 +1,4 @@
-repo: https://github.com/open-telemetry/opentelemetry-js
+repo: https://github.com/open-telemetry/opentelemetry-js#main
 primary_contact: security@opentelemetry.io
 auto_ccs:
   - js-maintainers@opentelemetry.io
