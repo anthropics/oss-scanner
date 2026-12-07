@@ -1,0 +1,9 @@
+repo: https://github.com/seaweedfs/seaweedfs#master
+primary_contact: claude.unplug315@passmail.net
+homepage: https://seaweedfs.com
+disabled: false
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: medium
