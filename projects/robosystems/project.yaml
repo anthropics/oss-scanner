@@ -1,0 +1,21 @@
+# The ONE git repository to scan.
+repo: https://github.com/RoboFinSystems/robosystems#main
+
+# The security contact published in the project's SECURITY.md.
+primary_contact: security@robosystems.ai
+
+homepage: https://robosystems.ai
+
+# Medium and above by email; high and above also as a private GitHub security advisory.
+output_format:
+  email:
+    min_severity: medium
+  github_security_advisory:
+    min_severity: high
+
+disabled: false
+
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
