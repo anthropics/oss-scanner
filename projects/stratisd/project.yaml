@@ -1,0 +1,12 @@
+repo: https://github.com/stratis-storage/stratisd#master
+primary_contact: amulhern@redhat.com
+homepage: https://stratis-storage.github.io
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+# Optional. true pauses reports without removing the enrolment; false (or omitting it) enables your project.
+disabled: false
