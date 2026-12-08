@@ -7679,6 +7679,14 @@
       "created_at": "2026-12-08T17:00:07Z",
       "repoId": 1410719150,
       "pullRequestNo": 1701
+    },
+    {
+      "name": "andrey-helldar",
+      "id": 10347617,
+      "comment_id": 7533010779,
+      "created_at": "2026-12-08T22:17:01Z",
+      "repoId": 1410719150,
+      "pullRequestNo": 1702
     }
   ]
 }
