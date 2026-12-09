@@ -1,0 +1,18 @@
+# expe: follows public court cases in Uruguay and tells ordinary people, in plain Spanish, when their case moves.
+
+repo: https://github.com/expe-uy/expe#main
+
+# The project's public contact address; SECURITY.md in the repository lists the same one.
+primary_contact: hola@expe.com.uy
+
+homepage: https://expe.com.uy
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
+
+# The Dockerfile and threat_model.md sit next to this file (projects/expe/), so the repository does not need them.
