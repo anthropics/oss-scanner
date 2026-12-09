@@ -1,0 +1,7 @@
+# Compiler Explorer: a web service that compiles, and optionally runs, code submitted by anonymous users,
+# and shows the compiler's output. The Dockerfile and threat model live in the repository.
+repo: https://github.com/compiler-explorer/compiler-explorer#main
+primary_contact: matt@godbolt.org
+homepage: https://godbolt.org
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
