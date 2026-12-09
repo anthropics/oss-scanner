@@ -1,0 +1,18 @@
+# Scanner enrolment for https://github.com/tailscale/tailscale.
+#
+# The Dockerfile lives upstream in tailscale/tailscale at .oss-scanner/Dockerfile.
+
+repo: https://github.com/tailscale/tailscale#main
+
+primary_contact: security@tailscale.com
+
+homepage: https://tailscale.com
+
+# Lives upstream in tailscale/tailscale.
+dockerfile: .oss-scanner/Dockerfile
+
+output_format:
+  email:
+    min_severity: medium
+  github_security_advisory:
+    min_severity: none
