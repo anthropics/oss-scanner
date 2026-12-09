@@ -15,9 +15,15 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 # git: some Maven plugins read the checkout's .git. libtinfo6: the only extra OS
 # package the Camel CI build installs (.github/actions/install-packages).
-RUN apt-get update && apt-get install -y --no-install-recommends \
-      ca-certificates git libtinfo6 \
-    && rm -rf /var/lib/apt/lists/*
+# apt-get update is retried: the Ubuntu archive occasionally serves a half-synced
+# index ("File has unexpected size ... Mirror sync in progress"), which is transient.
+RUN set -eux; \
+    for attempt in 1 2 3 4 5; do \
+      apt-get update -o Acquire::Retries=5 && break; \
+      echo "apt-get update failed (attempt ${attempt}); retrying in 15s"; sleep 15; \
+    done; \
+    apt-get install -y --no-install-recommends ca-certificates git libtinfo6; \
+    rm -rf /var/lib/apt/lists/*
 
 # scanner contract: the checkout lives inside the image, at /src.
 COPY . /src
