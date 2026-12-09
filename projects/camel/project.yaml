@@ -1,0 +1,16 @@
+repo: https://github.com/apache/camel#main
+
+primary_contact: security@camel.apache.org
+
+homepage: https://camel.apache.org
+
+# Dockerfile, threat_model.md, report_guidelines.md and patch_guidelines.md are
+# kept here beside project.yaml, so no path keys are set for them.
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
