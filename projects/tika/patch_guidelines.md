@@ -6,7 +6,6 @@
   `tika-serialization`. If sibling parsers have the same defect, fix them in the same patch.
 - No unrelated refactoring, renaming or reformatting.
 - No new dependencies unless unavoidable, and then only with an ASF-compatible license.
-- Do not paper over a parser bug in `AutoDetectParser` or `XHTMLContentHandler`; fix the parser.
 - Treat every length, count or size read from a document or request as untrusted: never allocate, skip or loop by it.
 
 ## Code style
