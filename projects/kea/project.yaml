@@ -1,0 +1,14 @@
+# ISC Kea project
+repo: https://gitlab.isc.org/isc-projects/kea
+
+primary_contact: kea-scan-reports@isc.org
+
+homepage: https://gitlab.isc.org/isc-projects/kea
+
+# Turn this true if we decide to stop drinking from the fire hose.
+disabled: false
+
+dockerfile: .oss-scanner/Dockerfile
+threat_model: doc/sphinx/arm/threat-model.rst
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
