@@ -1,0 +1,23 @@
+# Apache Pulsar — enrollment in Anthropic's OSS Scanner.
+# See https://github.com/anthropics/oss-scanner and https://red.anthropic.com/oss-scanner.
+
+# The scanner builds this repository as its build context.
+repo: https://github.com/apache/pulsar#master
+
+# Reports go to the Pulsar PMC's private list first, so a human can review them before
+# anything is forwarded to the ASF security team (security@apache.org), consistent with
+# SECURITY.md in the repository.
+primary_contact: private@pulsar.apache.org
+
+homepage: https://pulsar.apache.org
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
+
+# Dockerfile, threat_model.md and patch_guidelines.md sit next to this file, so the
+# dockerfile:, threat_model: and patch_guidelines: keys are deliberately omitted.
