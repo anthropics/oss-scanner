@@ -6,17 +6,20 @@ typically a broker cluster (`pulsar-broker`), a metadata store client, BookKeepe
 proxy (`pulsar-proxy`), and client libraries.
 
 Network-facing components that consume untrusted input:
-- the binary protocol port (default 6650) and the HTTP/admin/REST ports (8080, 8081, 8082); the broker
-  and proxy parse arbitrary frames, headers, metadata and REST payloads from clients;
+- the binary protocol ports (default 6650, TLS 6651) and the HTTP/admin/REST/WebSocket ports (default
+  8080, TLS 8443); the broker and proxy parse arbitrary frames, headers, metadata and REST payloads from clients;
 - authentication and authorization plugins (SASL/JAAS, TLS, tokens, OIDC, Athenz, Kerberos) and the
   admin API;
 - multi-tenant namespace/topic names, schema definitions and message payload handling (schema
   deserialization, compression codecs, web-socket proxy framing);
 - tiered-storage and connector/IO entry points.
 
-Assume any of the above may receive attacker-controlled bytes from a client that reached the listener,
-and treat multi-tenancy as a real boundary: one tenant must not read or write another tenant's data,
-nor escalate through the admin API.
+Pulsar's security model is not formally defined (see `SECURITY.md`). It is designed to run behind a
+trusted network perimeter, so the listed ports may receive attacker-controlled bytes only from a
+client that has legitimately reached them. Authentication and authorization are **disabled by default**
+(`authenticationEnabled=false`, `authorizationEnabled=false`); with them off, unauthenticated access is
+by design. When they are enabled, treat multi-tenancy as a real boundary: one tenant must not read or
+write another tenant's data, nor escalate through the admin API.
 
 ## Components that matter most / least
 - **Most important:** broker request handling, authentication/authorization, the proxy, schema and
@@ -33,13 +36,17 @@ nor escalate through the admin API.
 - Build with `./gradlew assemble`.
 
 ## How you rate severity
+These levels are guidance, not a formal policy. Judge tenant and auth findings with authentication
+and authorization enabled.
+
 - **Critical:** pre-authentication remote code execution, authentication bypass, or cross-tenant
-  data read/write reachable in a default configuration.
+  data read/write when authentication and authorization are enabled.
 - **High:** post-authentication RCE, authorization bypass across tenants, or a serious
   confidentiality/integrity break in a network-facing component.
 - **Medium:** issues that require an administrator role or a non-default configuration, or that leak
   limited information.
-- **Low:** hardening gaps with no demonstrated impact.
+- **Low:** hardening gaps with no demonstrated impact, or issues that need an attacker inside the
+  trusted network perimeter.
 
 ## By design / out of scope (do not report)
 - **Pulsar Functions and connectors execute fully trusted code.** The function instance runtime exists

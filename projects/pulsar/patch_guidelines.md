@@ -20,8 +20,12 @@
   a container-based integration test.
 
 ## Branch and commit message
-- Target the `master` branch.
+- Make the patch against the `master` branch.
 - Use a semantic subject line in the project's `[type][scope]` form, for example
   `[fix][broker] Reject an oversized frame before allocating for it`.
-- Describe the problem and the fix in the body; do not claim a CVE id unless the issue is already
-  public.
+- Keep the subject and body neutral: describe the behaviour change, and do not call it a security
+  fix, a vulnerability or a CVE until the issue has been publicly announced.
+
+## Delivery
+- Send the patch privately, as part of the report to `private@pulsar.apache.org`. Never open a public
+  pull request or push the fix to a public branch or fork, since that discloses the issue.

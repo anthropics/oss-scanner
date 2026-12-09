@@ -13,7 +13,7 @@ homepage: https://pulsar.apache.org
 
 output_format:
   email:
-    min_severity: low
+    min_severity: medium
   github_security_advisory:
     min_severity: none
 
