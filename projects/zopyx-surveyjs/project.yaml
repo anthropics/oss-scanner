@@ -1,0 +1,17 @@
+# zopyx.surveyjs — SurveyJS integration for Plone (Privacy Forms Studio).
+#
+# Create, publish, validate, store, export and embed surveys and forms in Plone:
+# public submission endpoint, results API, PDF export, AI-assisted form
+# generation, chatbot, direct-DOM embedding and per-survey access tokens.
+#
+# The Dockerfile and threat_model.md are next to this file, so the
+# `dockerfile:` and `threat_model:` keys are omitted.
+repo: https://github.com/zopyx/zopyx.surveyjs#master
+primary_contact: info@zopyx.com
+homepage: https://www.privacyforms.studio
+disabled: false
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
