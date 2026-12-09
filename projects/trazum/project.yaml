@@ -1,0 +1,14 @@
+# Trazum: prices AI usage from logs and shortens prompts without a model call.
+# Security policy: https://github.com/TrazumAPP/Trazum/blob/main/SECURITY.md
+
+repo: https://github.com/TrazumAPP/Trazum#main
+
+# The address SECURITY.md publishes as the private reporting route.
+primary_contact: davidmunozrey@protonmail.com
+
+homepage: https://trazum.vercel.app
+
+# Builds the whole workspace with its tests; core, CLI and MCP suites run offline in it.
+dockerfile: .oss-scanner/Dockerfile
+
+threat_model: .oss-scanner/threat_model.md
