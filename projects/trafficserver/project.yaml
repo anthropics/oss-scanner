@@ -1,0 +1,9 @@
+repo: https://github.com/apache/trafficserver#master
+primary_contact: security@trafficserver.apache.org
+homepage: https://trafficserver.apache.org
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+disabled: false
