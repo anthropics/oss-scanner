@@ -1,0 +1,9 @@
+repo: https://github.com/altqx/libbitsub#main
+primary_contact: al@altqx.com
+homepage: https://libbitsub.altqx.com
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+disabled: false
