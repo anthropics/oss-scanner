@@ -11,6 +11,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 ENV EMSDK=/opt/emsdk
 RUN git clone --depth 1 https://github.com/emscripten-core/emsdk.git $EMSDK \
     && $EMSDK/emsdk install 6.0.6 && $EMSDK/emsdk activate 6.0.6
+# emsdk_env.sh can't find its own directory under /bin/sh (dash), so put the toolchain on PATH directly.
+ENV EM_CONFIG=$EMSDK/.emscripten PATH=$EMSDK:$EMSDK/upstream/emscripten:$PATH
 RUN curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.2"
 ENV PATH=/root/.bun/bin:$PATH
 
@@ -23,10 +25,7 @@ RUN git submodule sync --recursive && git submodule update --init --recursive \
     && bun install --frozen-lockfile
 
 # Build the WASM and TypeScript as the maintainers ship it.
-RUN . $EMSDK/emsdk_env.sh && bun run build
-
-# Make the Emscripten toolchain available in every shell, for rebuilding after a patch.
-RUN echo '. /opt/emsdk/emsdk_env.sh >/dev/null 2>&1' >> /root/.bashrc
+RUN emcc --version && bun run build
 
 # Cheap tests, so the image is known to work. Failures do not fail the build.
 RUN (bun run typecheck || echo "WARNING: typecheck reported errors") \
