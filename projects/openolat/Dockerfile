@@ -1,13 +1,13 @@
 # syntax=docker/dockerfile:1
 # OpenOlat with PostgreSQL and Tomcat in one image. `openolat-start` runs it on http://localhost:8088/.
-FROM eclipse-temurin:17-jdk-noble
+FROM eclipse-temurin:25-jdk-noble
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-ARG MAVEN_VERSION=3.9.9
-ARG MAVEN_SHA512=a555254d6b53d267965a3404ecb14e53c3827c09c3b94b5678835887ab404556bfaf78dcfe03ba76fa2508649dca8531c74bca4d5846513522404d48e8c4ac8b
-ARG TOMCAT_VERSION=10.1.57
-ARG TOMCAT_SHA512=2fa1866ec647d4222b07ea937a4cc266adee219a1a8870107e72fc2349248dd1e32b157fa18108451f4c6e3b162f0fdfbdd11dd7855d4e49a2f0f609004a77f3
+ARG MAVEN_VERSION=3.9.16
+ARG MAVEN_SHA512=831a8591fe20c8243b1dbe7d71e3244f31d1665b0804b2e825e38cbbe5ce0cafb8338851f90780735568773e0a6cd07bbec107cda0b896b008b861075358b6f6
+ARG TOMCAT_VERSION=11.0.30
+ARG TOMCAT_SHA512=52d494ecbae8359a086cca3cf5c378ca1fbecd226d1faa15df9d6c43947edbdaf392e56526ab14806628f97b014063f3849f11de6df61727c1a359eb5f2feec3
 ARG PLAYWRIGHT_VERSION=1.48.0
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -28,7 +28,7 @@ RUN apt-get update \
 RUN curl -fsSL "https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz" -o /tmp/maven.tgz \
     && echo "${MAVEN_SHA512}  /tmp/maven.tgz" | sha512sum -c - \
     && mkdir /opt/maven && tar -xzf /tmp/maven.tgz -C /opt/maven --strip-components=1 \
-    && curl -fsSL "https://archive.apache.org/dist/tomcat/tomcat-10/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz" -o /tmp/tomcat.tgz \
+    && curl -fsSL "https://archive.apache.org/dist/tomcat/tomcat-11/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz" -o /tmp/tomcat.tgz \
     && echo "${TOMCAT_SHA512}  /tmp/tomcat.tgz" | sha512sum -c - \
     && mkdir /opt/tomcat && tar -xzf /tmp/tomcat.tgz -C /opt/tomcat --strip-components=1 \
     && rm -rf /tmp/*.tgz /opt/tomcat/webapps/*
@@ -39,7 +39,7 @@ RUN python3 -m venv /opt/playwright-venv \
     && playwright install --with-deps chromium \
     && rm -rf /var/lib/apt/lists/*
 
-# Tomcat 10.1 limits form fields and multipart parts by default; OpenOlat forms and uploads need more.
+# Tomcat 11 limits form fields and multipart parts by default; OpenOlat forms and uploads need more.
 COPY <<'EOF' /opt/tomcat/conf/server.xml
 <Server port="8005" shutdown="SHUTDOWN">
   <Service name="Catalina">
