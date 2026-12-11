@@ -1,0 +1,24 @@
+# REQUIRED. The ONE git repository to scan, as an https:// URL. Optionally add #branch or #tag to pin one.
+repo: https://github.com/apache/superset#master
+
+# REQUIRED. Who should we email our reports to, and use as the primary contact for questions.
+# This is the Apache Superset security team's private list, as published in SECURITY.md.
+primary_contact: security@superset.apache.org
+
+# Optional. The project's home page.
+homepage: https://superset.apache.org
+
+# Optional. The lowest severity each channel receives. Email only; GitHub advisories are off.
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+# Optional. true pauses reports without removing the enrolment; false (or omitting it) enables your project.
+disabled: false
+
+# The Dockerfile is next to this file, so dockerfile: is omitted.
+# The threat model is the Security Model in the Superset repository's SECURITY.md, which the project
+# maintains as its canonical definition of what is and is not a vulnerability.
+threat_model: SECURITY.md
