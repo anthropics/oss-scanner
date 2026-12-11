@@ -1,0 +1,9 @@
+repo: https://github.com/baarai/artex#main
+primary_contact: raj007put@gmail.com
+homepage: https://github.com/baarai/artex
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: medium
