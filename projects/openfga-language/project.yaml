@@ -1,0 +1,10 @@
+# OpenFGA Language: the ANTLR grammar for the OpenFGA modelling DSL, with libraries that parse, validate and transform authorization models.
+# This enrolment covers the Go library (pkg/go), which the OpenFGA server and CLI depend on; threat_model.md sets the scope.
+# The Dockerfile and threat_model.md sit next to this file, so neither key is set here.
+repo: https://github.com/openfga/language#main
+primary_contact: security@openfga.dev
+homepage: https://openfga.dev
+# Every report also goes to GitHub private vulnerability reporting; email keeps its default (low).
+output_format:
+  github_security_advisory:
+    min_severity: low
