@@ -104,6 +104,15 @@ win wherever this file differs from them:
   Measure and state the ratio.
 - Untrusted tenant configuration that leads to any of the above.
 
+Every report needs a reproduction, run in this image (see "How to exercise it"), from one of the attacker positions
+above: a configuration that `envoy --mode validate -c` accepts and a client, plus an upstream or tenant configuration
+when that is the attacker, that triggers the issue in the release binary `/opt/envoy/bin/envoy`. For memory
+corruption that the release binary survives, an input that makes a fuzzer in `/opt/envoy/fuzz/` report the
+AddressSanitizer error also counts, if the input is traffic or configuration that the attacker could send to a real
+Envoy. Only the part the attacker controls may be hostile; the rest of the configuration is the operator's. A finding
+without such a reproduction is not a report: that includes one found only by reading code, and one that fails only an
+`ASSERT` or `ENVOY_BUG` of a debug build.
+
 ## Severity
 
 Envoy scores each issue with CVSS 3.1 (see `/src/SECURITY.md`). Use these bands, which match how Envoy has rated its
@@ -120,7 +129,8 @@ past advisories:
 - Medium: resource exhaustion that meets the criteria above; any of the High issues when it needs an uncommon (but not
   deprecated or runtime-guarded) configuration; an issue reachable only through untrusted tenant configuration;
   disclosure of limited information, such as internal headers.
-- Low: hardening without a demonstrated impact, and issues that need `debug` or `trace` logging.
+- Low: defense-in-depth hardening, and issues that need `debug` or `trace` logging. Envoy receives reports of Medium
+  severity and above only, so do not file Low ones.
 
 Memory corruption without a demonstrated path to code execution is capped at High.
 
@@ -139,12 +149,12 @@ CPU time. Do not try. The image holds binaries that Envoy CI and OSS-Fuzz built 
   prints the stack when Envoy crashes. Do not use gdb: it crashes on the debug info of this binary.
 - `/opt/envoy/harness/`: `edge.yaml` is the configuration of `edge.rst`, listening with TLS on port 10443 for
   `example.com`, with the admin interface on `127.0.0.1:9090`, routing to an HTTP/2 upstream on `127.0.0.1:8080`.
-  `upstream.py` is that upstream: it echoes each request as JSON, and it is the place to play a malicious upstream.
-  Run them with `setsid python3 upstream.py &` and `setsid envoy -c edge.yaml --concurrency 1 --log-path /tmp/envoy.log &`,
-  then `curl -k --http2 --resolve example.com:10443:127.0.0.1 https://example.com:10443/`. Copy `edge.yaml` and add
-  the filter or listener under test; `envoy --mode validate -c <file>` checks a configuration. The admin interface
-  serves `/ready`, `/stats`, `/memory`, `/config_dump` and `/quitquitquit`. If `/opt/envoy/harness/BROKEN` exists,
-  the harness did not work when the image was built, and it says why.
+  `upstream.py` is that upstream: it echoes each request as JSON, and it is the place to play a malicious upstream. Run
+  them with `setsid python3 upstream.py &` and `setsid envoy -c edge.yaml --concurrency 1 --log-path /tmp/envoy.log &`,
+  then `curl -k --http2 --resolve example.com:10443:127.0.0.1 https://example.com:10443/`. Copy `edge.yaml` and add the
+  filter or listener under test; `envoy --mode validate -c <file>` checks a configuration. The admin interface serves
+  `/ready`, `/stats`, `/memory`, `/config_dump` and `/quitquitquit`. If `/opt/envoy/harness/BROKEN` exists, the harness
+  did not work when the image was built, and it says why.
 - `/opt/envoy/fuzz/`: AddressSanitizer builds of Envoy's fuzz tests from OSS-Fuzz, built from the commit in
   `/opt/envoy/fuzz/COMMIT` (days or weeks behind HEAD; diff as above). Confirm memory-safety findings with them:
   `/opt/envoy/fuzz/<name> <input>` runs one input. Most inputs are text protobufs whose schema is next to the test's

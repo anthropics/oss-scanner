@@ -11,7 +11,7 @@ one so that a maintainer who knows Envoy but not this bug can confirm it in a fe
   Configuration, Reproduction, Impact, Root cause, Affected releases, Suggested fix.
 - Markdown is fine: GitHub renders it. Put configurations, scripts and logs in fenced code blocks.
 
-## What every report should state
+## What every report must state
 - The attacker position from the threat model: untrusted downstream client, untrusted upstream server, or untrusted
   tenant configuration delivered over xDS.
 - The component: "core", or the extension name (for example `envoy.filters.http.rbac`) with its `status` and
@@ -20,9 +20,10 @@ one so that a maintainer who knows Envoy but not this bug can confirm it in a fe
   Say which fields differ from the edge best-practices configuration
   (`docs/root/configuration/best_practices/_include/edge.yaml`), and whether the issue reproduces with that
   configuration plus only the feature under test. Name every runtime guard involved and its default.
-- A self-contained reproducer that a maintainer can run on a Linux machine: the configuration plus a short shell or
-  Python script that plays the client (and the upstream, if one is involved). Prefer plain sockets, `curl`, or the
-  Python `h2` library over anything heavier.
+- A self-contained reproducer that you ran in the scanning image and that a maintainer can run on a Linux machine: the
+  configuration plus a short shell or Python script that plays the client (and the upstream, if one is involved). Prefer
+  plain sockets, `curl`, or the Python `h2` library over anything heavier. A finding without one, run from an attacker
+  position in the threat model, is not filed.
 - The binary it was run against: the output of `envoy --version` and the commit in `/opt/envoy/COMMIT`, and the
   commit in `/opt/envoy/fuzz/COMMIT` for a fuzzer input. If HEAD is ahead of those commits, confirm that the code
   involved is the same at HEAD.
