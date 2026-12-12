@@ -1,0 +1,10 @@
+repo: https://github.com/Perl/perl5#blead
+primary_contact: perl-security@perl.org
+auto_ccs:
+  - cpan-security@security.metacpan.org
+homepage: https://www.perl.org
+output_format:
+  email:
+    min_severity: medium
+  github_security_advisory:
+    min_severity: none
