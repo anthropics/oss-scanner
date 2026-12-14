@@ -1,0 +1,11 @@
+repo: https://github.com/loomfoxAI/loomfox#main
+primary_contact: contact@digitalnative.vip
+homepage: https://loomfox.si
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
