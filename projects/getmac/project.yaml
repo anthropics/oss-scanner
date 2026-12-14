@@ -1,0 +1,20 @@
+# getmac: pure-Python library and CLI to get MAC addresses of local interfaces and LAN hosts.
+
+repo: https://github.com/GhostofGoes/getmac#main
+
+# Lead maintainer; SECURITY.md lists this address for vulnerability reports.
+primary_contact: ghostofgoes@gmail.com
+
+homepage: https://ghostofgoes.github.io/getmac/
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
+
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
