@@ -18,14 +18,20 @@ ENV DEBIAN_FRONTEND=noninteractive \
     CI=true \
     NODE_OPTIONS=--max_old_space_size=6144
 
-# MongoDB 8 (official Debian bookworm repo) and Redis, so the services can run with no network.
+# MongoDB 8 and Redis, so the services can run with no network. MongoDB ships the server for Debian
+# bookworm on amd64 only, so arm64 builds (e.g. tools/check on Apple Silicon) use its Ubuntu jammy repo.
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates curl gnupg git python3 build-essential redis-server \
     && curl -fsSL https://pgp.mongodb.com/server-8.0.asc \
        | gpg --dearmor -o /usr/share/keyrings/mongodb-server-8.0.gpg \
-    && echo "deb [signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg] http://repo.mongodb.org/apt/debian bookworm/mongodb-org/8.0 main" \
+    && if [ "$(dpkg --print-architecture)" = "amd64" ]; then \
+         repo="http://repo.mongodb.org/apt/debian bookworm/mongodb-org/8.0 main"; \
+       else \
+         repo="http://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/8.0 multiverse"; \
+       fi \
+    && echo "deb [signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg] $repo" \
        > /etc/apt/sources.list.d/mongodb-org-8.0.list \
-    && apt-get update && apt-get install -y --no-install-recommends mongodb-org \
+    && apt-get update && apt-get install -y --no-install-recommends mongodb-org-server mongodb-mongosh \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /data/db
 
