@@ -1,0 +1,11 @@
+repo: https://github.com/eclipse-csi/pia#main
+primary_contact: security@eclipse-foundation.org
+homepage: https://github.com/eclipse-csi/pia
+output_format:
+  email:
+    min_severity: none
+  github_security_advisory:
+    min_severity: low
+disabled: false
+dockerfile: .oss-scanner/Dockerfile
+threat_model: threat-model.md
