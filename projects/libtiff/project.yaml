@@ -1,8 +1,8 @@
 # libtiff: TIFF library and tools (https://libtiff.gitlab.io/libtiff/)
 repo: https://gitlab.com/libtiff/libtiff#master
-primary_contact: rleigh@codelibre.net
+primary_contact: bobjfriesenhahn@gmail.com
 auto_ccs:
-  - bobjfriesenhahn@gmail.com
+  - rleigh@codelibre.net
   - sulau@freenet.de
   - theta682@gmail.com
 homepage: https://libtiff.gitlab.io/libtiff/
