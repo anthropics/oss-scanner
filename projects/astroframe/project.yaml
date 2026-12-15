@@ -1,0 +1,15 @@
+# astroframe: a pure-Rust reader and writer for FITS and XISF astronomical image frames.
+# The Dockerfile, threat model and report and patch guidelines live in the repository, under
+# .oss-scanner/.
+repo: https://github.com/macourteau/astroframe-rs#main
+primary_contact: security@macourteau.dev
+homepage: https://crates.io/crates/astroframe
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: medium
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
