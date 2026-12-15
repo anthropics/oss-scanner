@@ -1,0 +1,19 @@
+# Corsair (https://github.com/corsairdev/corsair): an open-source TypeScript integration layer for AI agents and apps.
+# It holds users' OAuth tokens and API keys (envelope-encrypted in the application's own database), receives
+# webhooks from ~700 third-party services, and exposes them to agents through an SDK, a CLI and an MCP server.
+repo: https://github.com/corsairdev/corsair#main
+
+primary_contact: dev@corsair.dev
+
+homepage: https://corsair.dev
+
+# Email for everything; GitHub private vulnerability reports too, with oss-scanner added as a trusted reporter.
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: low
+
+disabled: false
+
+# The Dockerfile and threat_model.md are next to this file, so dockerfile: and threat_model: are omitted.
