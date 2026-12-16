@@ -8055,6 +8055,14 @@
       "created_at": "2026-12-15T21:10:38Z",
       "repoId": 1410719150,
       "pullRequestNo": 1768
+    },
+    {
+      "name": "vojtechtrefny",
+      "id": 5063197,
+      "comment_id": 7772791489,
+      "created_at": "2026-12-16T13:45:03Z",
+      "repoId": 1410719150,
+      "pullRequestNo": 1771
     }
   ]
 }
