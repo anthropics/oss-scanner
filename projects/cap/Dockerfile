@@ -9,11 +9,11 @@ COPY . /src
 WORKDIR /src
 
 RUN cd /src/core && bun install
-RUN cd /src/standalone && bun install
+RUN cd /src/capd && bun install
 
 RUN cd /src/core && bun link \
-    && cd /src/standalone && bun link capjs-core
+    && cd /src/capd && bun link capjs-core
 
 RUN cd /src/core && (bun test || echo "WARNING: core tests reported failures")
 RUN redis-server --daemonize yes && sleep 1 \
-    && cd /src/standalone && (bun test || echo "WARNING: standalone tests reported failures")
+    && cd /src/capd && (bun test || echo "WARNING: capd tests reported failures")
