@@ -10,13 +10,12 @@ ENV CGO_ENABLED=0 \
     GOTOOLCHAIN=local \
     GOFLAGS=-mod=readonly
 
+COPY . /src
 WORKDIR /src
 
-# The examples' go.mod files lag behind the root module's, so let go refresh them; writes to the mount are discarded.
-RUN --mount=type=bind,target=.,rw \
-    --mount=type=cache,target=/go/pkg/mod \
-    --mount=type=cache,target=/root/.cache/go-build \
-    set -eu; \
+# The examples' go.mod files lag behind the root module's, so let go refresh them.
+# Modules and the build cache stay in the image: the scan runs offline.
+RUN set -eu; \
     export GOFLAGS=-mod=mod; \
     for mod in $(find . -name go.mod -not -path './.git/*' -exec dirname {} \; | sort); do \
       echo "==> ${mod}"; \
