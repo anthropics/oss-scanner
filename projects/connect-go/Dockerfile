@@ -33,8 +33,8 @@ RUN go build ./... \
           && go build -o ../../.tmp/bin/example-client ./client) \
     && (cd internal/conformance \
           && go build -o ../../.tmp/bin/connectconformance connectrpc.com/conformance/cmd/connectconformance \
-          && go build -o ../../.tmp/bin/referenceclient ./cmd/referenceclient \
-          && go build -o ../../.tmp/bin/referenceserver ./cmd/referenceserver)
+          && go build -o ../../.tmp/bin/referenceclient connectrpc.com/conformance/cmd/referenceclient \
+          && go build -o ../../.tmp/bin/referenceserver connectrpc.com/conformance/cmd/referenceserver)
 
 # Run the short tests and the server conformance suite so the log shows the image works, without letting a failure
 # abort the build.
