@@ -1,4 +1,4 @@
-# SGLang-Omni: Python serving framework (sglang_omni/), Python and Rust request routers (sglang_omni_router/),
+# SGLang-Omni: Python serving framework (sglang_omni/), Rust request router (sglang_omni_router/),
 # native C++ MLX servers (sglang_omni_mlx/native), playgrounds, and the Voxt macOS app (source only).
 # CPU-only image. The core install matches the project's own docker/cpu.Dockerfile, which the per-PR CPU CI job
 # builds. On top of it the image builds the Rust router with its tests, adds playground dependencies, the inputs
@@ -39,7 +39,7 @@ RUN uv pip install --upgrade --index https://pypi.org/simple "packaging>=24.2" "
     && uv pip install --no-deps --no-build-isolation -e /src \
     && cp /tmp/pyproject.orig.toml /src/pyproject.toml \
     && rm /tmp/pyproject.orig.toml \
-    && python -c "import sglang_omni, sglang_omni_router.python, sglang_omni.serve.openai_api"
+    && python -c "import sglang_omni, sglang_omni.serve.openai_api"
 
 # Playground dependencies (gradio, aiohttp), held to the versions already installed so they cannot change the core
 # environment. If they do not fit, the playgrounds stay source-only.
@@ -48,10 +48,10 @@ RUN uv pip freeze --exclude-editable > /tmp/core-constraints.txt \
       || echo "WARNING: playground dependencies not installed") \
     && rm /tmp/core-constraints.txt
 
-# Rust router (core, fails the build), with the toolchain pinned in sglang_omni_router/rust/rust-toolchain.toml.
+# Rust router (core, fails the build), with the toolchain pinned in sglang_omni_router/rust-toolchain.toml.
 # Test binaries are built too, so cargo test works without the network.
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none \
-    && cd /src/sglang_omni_router/rust \
+    && cd /src/sglang_omni_router \
     && rustup toolchain install \
     && cargo fetch --locked \
     && cargo build --workspace --all-targets --all-features --locked \
@@ -88,7 +88,7 @@ RUN (uv venv /opt/audit-tools \
       && uv pip install --python /opt/audit-tools/bin/python --index https://pypi.org/simple \
         "bandit==1.9.4" "zizmor==1.30.1" \
       || echo "WARNING: bandit and zizmor not installed") \
-    && (cd /src/sglang_omni_router/rust && cargo install --locked cargo-audit@0.22.2 \
+    && (cd /src/sglang_omni_router && cargo install --locked cargo-audit@0.22.2 \
       || echo "WARNING: cargo-audit not installed") \
     && (git clone -q --depth 1 https://github.com/rustsec/advisory-db.git /opt/rustsec-advisory-db \
       || echo "WARNING: RustSec advisory database not fetched") \
@@ -102,7 +102,7 @@ ENV HF_HUB_OFFLINE=1 \
 # Cheap smoke runs so the image is known to work. Failures do not abort the build.
 RUN (python -m pytest tests/unit_test/cpu -q -p no:cacheprovider || echo "WARNING: CPU unit tests reported failures") \
     && (python -m pytest --collect-only -q -p no:cacheprovider \
-        tests/unit_test/serve tests/unit_test/router tests/unit_test/preprocessing > /dev/null \
-      || echo "WARNING: some serve, router, or preprocessing tests fail to import") \
-    && (cd /src/sglang_omni_router/rust && cargo test --workspace --all-features --locked -- --test-threads=1 \
+        tests/unit_test/serve tests/unit_test/preprocessing > /dev/null \
+      || echo "WARNING: some serve or preprocessing tests fail to import") \
+    && (cd /src/sglang_omni_router && cargo test --workspace --all-features --locked -- --test-threads=1 \
       || echo "WARNING: Rust router tests reported failures")
