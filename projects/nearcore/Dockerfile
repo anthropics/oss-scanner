@@ -57,7 +57,7 @@ if [ "$jobs" -gt 8 ]; then jobs=8; fi
 cargo build --locked --profile dev-artifacts -p neard -j "$jobs"
 mkdir /opt/nearcore-native
 for library in rocksdb snappy; do
-    archive=$(find target/dev-artifacts/build -path "*/librocksdb-sys-*/out/lib${library}.a")
+    archive=$(find target/dev-artifacts/build -path "*/librocksdb-sys*/out/lib${library}.a")
     test -n "$archive"
     test "$(printf '%s\n' "$archive" | wc -l)" -eq 1
     cp "$archive" /opt/nearcore-native/
@@ -70,7 +70,7 @@ cargo test --locked --profile dev-artifacts --features test_features \
 # used by future offline builds. This does not enable the tests' feature graph.
 cargo build --locked --profile dev-artifacts -p neard -j "$jobs"
 ln -s /work/nearcore/target/dev-artifacts/neard /usr/local/bin/neard
-find target/dev-artifacts/build -path '*/librocksdb-sys-*/out/*' -name '*.o' -delete
+find target/dev-artifacts/build -path '*/librocksdb-sys*/out/*' -name '*.o' -delete
 SH
 ENV ROCKSDB_LIB_DIR=/opt/nearcore-native SNAPPY_LIB_DIR=/opt/nearcore-native
 RUN curl -fsSL \

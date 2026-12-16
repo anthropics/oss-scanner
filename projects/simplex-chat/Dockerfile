@@ -71,7 +71,8 @@ RUN printf '%s\n' \
     && rm /tmp/resolve-all.gradle
 
 # The desktop JNI library links libsimplex.so, which is not built here, so its CMake step is skipped.
-RUN ./gradlew --no-daemon \
+# Compiling every target in one run needs more heap than the image keeps as its default.
+RUN ./gradlew --no-daemon -Pkotlin.daemon.jvmargs=-Xmx8g \
       :common:compileTestKotlinDesktop :desktop:compileKotlinJvm -x cmakeBuildAndCopy \
       :android:compileFossDebugUnitTestKotlin :android:compileGoogleDebugUnitTestKotlin
 

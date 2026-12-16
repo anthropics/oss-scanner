@@ -1,18 +1,14 @@
 # Infisical build for the OSS Scanner.
 #
-# Builds the Node.js API (backend/), the React frontend (frontend/) and the Go port of the API
-# (backend-go/) while network access is available. The scan runs offline, so everything the
+# Builds the Node.js API (backend/) and the React frontend (frontend/)
+# while network access is available. The scan runs offline, so everything the
 # builds and test suites need is fetched here.
 #
 # Postgres and Redis are installed and configured for the backend e2e suite, but nothing starts
 # them. Run `infisical-test-services` first. threat_model.md says how to run the tests.
 
-FROM golang:1.26-trixie AS go-toolchain
-
 FROM node:26.10.0-trixie
-COPY --from=go-toolchain /usr/local/go /usr/local/go
-ENV PATH="/usr/local/go/bin:/root/go/bin:${PATH}" \
-    DEBIAN_FRONTEND=noninteractive
+ENV DEBIAN_FRONTEND=noninteractive
 
 # The backend's native modules, such as odbc and pkcs11js, build against these. Postgres and Redis back the e2e suite.
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -42,12 +38,6 @@ WORKDIR /src
 
 RUN cd backend && npm ci && NODE_OPTIONS=--max-old-space-size=8192 npm run build
 RUN cd frontend && npm ci && NODE_OPTIONS=--max-old-space-size=8192 npm run build
-
-# vet compiles the unit and integration test code without running it (integration TestMain needs Docker).
-RUN cd backend-go \
-    && go mod download \
-    && go build -o infisical ./cmd/infisical/... \
-    && (go vet ./... && go vet -tags integration ./tests/... || echo "WARNING: go vet reported problems")
 
 # Postgres is set up as in docker-compose.test.yml, with an "infisical" superuser and the test database.
 RUN PG_VERSION=$(ls /etc/postgresql | sort -V | tail -n 1) \
@@ -86,7 +76,6 @@ ENV TELEMETRY_ENABLED="false" \
 
 # Quick checks that the image works. A failure prints a warning and the build carries on.
 RUN cd backend && (npm run test:unit || echo "WARNING: backend unit tests reported failures")
-RUN cd backend-go && (go test -count=1 -timeout 300s ./internal/... || echo "WARNING: backend-go unit tests reported failures")
 RUN infisical-test-services \
     && (cd backend && npm run test:e2e -- e2e-test/routes/v1/login.spec.ts || echo "WARNING: backend e2e smoke test reported failures") \
     && pg_ctlcluster "$(ls /etc/postgresql | sort -V | tail -n 1)" main stop \

@@ -1,5 +1,5 @@
 FROM node:22-bookworm AS node
-FROM golang:1.26-bookworm
+FROM golang:1.27-bookworm
 
 COPY --from=node /usr/local/ /usr/local/
 COPY --from=node /opt/ /opt/

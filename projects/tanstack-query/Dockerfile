@@ -1,16 +1,16 @@
-# Prepared against TanStack/query 90e331decc7f68e43a93f10def05f83d26c4e26c.
+# Prepared against TanStack/query 6a85e7fcc91f1502a9180b47033bab60c2cc4559.
 # Build context is the upstream repository, NOT the enrollment repository.
-FROM node:24.21.0-bookworm@sha256:3d27e5c11e5786e309ec3e03f93ae536eb36e6e5eb3714d5eb3300a36157add0
+FROM node:24.22.1-bookworm@sha256:d862bb5d082c5ae0210ac07e8c0344cb8cf7bef6d78e9b8c50c179da923108ea
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates git python3 make g++ pkg-config \
     && rm -rf /var/lib/apt/lists/*
-RUN npm install --global pnpm@12.4.2
+RUN npm install --global pnpm@12.18.0
 ENV CI=true NX_DAEMON=false NX_NO_CLOUD=true HUSKY=0
 COPY . /src
 WORKDIR /src
 # Fail if main changes its toolchain; review the Dockerfile instead of silently drifting.
-RUN test "$(node -p 'require("./package.json").packageManager.split("+")[0]')" = "pnpm@12.4.2" \
-    && test "$(cat .nvmrc)" = "24.21.0"
+RUN test "$(node -p 'require("./package.json").packageManager.split("+")[0]')" = "pnpm@12.18.0" \
+    && test "$(cat .nvmrc)" = "24.22.1"
 # Preserve upstream lifecycle-script allowlists and supply-chain policies.
 RUN pnpm install --frozen-lockfile
 # Explicit projects avoid affected-mode no-op builds on a fresh checkout.

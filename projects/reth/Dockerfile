@@ -1,4 +1,4 @@
-FROM rust:1.96-trixie
+FROM rust:1.100-trixie
 
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \

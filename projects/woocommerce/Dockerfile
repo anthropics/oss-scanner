@@ -30,12 +30,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
-# Node 24 and the pinned pnpm (root package.json: packageManager pnpm@10.33.0, engines node ^24.15.0).
-COPY --from=node:24-bookworm-slim /usr/local/bin/node /usr/local/bin/node
-COPY --from=node:24-bookworm-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
+# Node 24 and the pinned pnpm (root package.json: packageManager pnpm@12.22.0, devEngines node 24.22.3 exactly).
+COPY --from=node:24.22.3-bookworm-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:24.22.3-bookworm-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
-    && npm install -g pnpm@10.33.0 \
+    && npm install -g pnpm@12.22.0 \
     && node --version && pnpm --version
 
 # WP-CLI, for setting up content, users and options in reproductions.

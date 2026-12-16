@@ -9,7 +9,7 @@
 # repository. `make unit` also needs a `btcd` binary on PATH to run its integration-ish unit tests,
 # which is installed from the tools module while the network is still available.
 
-FROM golang:1.26.10-bookworm
+FROM golang:1.27-bookworm
 
 ENV DEBIAN_FRONTEND=noninteractive \
     CGO_ENABLED=1 \

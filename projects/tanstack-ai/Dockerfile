@@ -1,6 +1,6 @@
-# Prepared against TanStack/ai d99f2c6c24f0773ffea24e14a5fa4dedf74bf9bd.
+# Prepared against TanStack/ai 5e4521811d21c4a02d982d7ce57dac7788859092.
 # Build context is the upstream repository, NOT the enrollment repository.
-FROM node:24.8.0-bookworm@sha256:82a1d74c5988b72e839ac01c5bf0f7879a8ffd14ae40d7008016bca6ae12852b
+FROM node:24.22.1-bookworm@sha256:d862bb5d082c5ae0210ac07e8c0344cb8cf7bef6d78e9b8c50c179da923108ea
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates git python3 make g++ pkg-config \
     && rm -rf /var/lib/apt/lists/*
@@ -11,7 +11,7 @@ COPY . /src
 WORKDIR /src
 # Fail if main changes its toolchain; review the Dockerfile instead of silently drifting.
 RUN test "$(node -p 'require("./package.json").packageManager.split("+")[0]')" = "pnpm@11.9.0" \
-    && test "$(cat .nvmrc)" = "24.8.0"
+    && test "$(cat .nvmrc)" = "24.22.1"
 # Preserve upstream lifecycle-script allowlists and supply-chain policies.
 RUN pnpm install --frozen-lockfile
 # Explicit projects avoid affected-mode no-op builds on a fresh checkout.

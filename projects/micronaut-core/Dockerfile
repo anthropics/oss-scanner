@@ -14,8 +14,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # GraalVM Community for JDK 25, which is what the maintainers build and test with (CONTRIBUTING.md, .sdkmanrc).
 # The release tag is graal-<version>; the tarball inside is named after the JDK release it ships.
-ARG GRAALVM_RELEASE=graal-25.4.4.1.1
-ARG GRAALVM_JDK=jdk-25i4-25.0.4.1.1
+ARG GRAALVM_RELEASE=graal-25.6.5.1
+ARG GRAALVM_JDK=jdk-25i6-25.0.5.1
 RUN set -eux; \
     case "$(dpkg --print-architecture)" in \
       amd64) arch=x64 ;; \
