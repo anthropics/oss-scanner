@@ -8,7 +8,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     MIX_ENV=test \
     PERSISTENT_CACHE_DIR=/src/cached
 
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git build-essential \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git build-essential cmake \
     && install -d /usr/share/postgresql-common/pgdg \
     && curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc \
     && echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt trixie-pgdg main" \
