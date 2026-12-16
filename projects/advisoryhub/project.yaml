@@ -1,0 +1,10 @@
+repo: https://github.com/eclipse-csi/advisoryhub#main
+primary_contact: security@eclipse-foundation.org
+homepage: https://github.com/eclipse-csi/advisoryhub
+output_format:
+  email:
+    min_severity: none
+  github_security_advisory:
+    min_severity: low
+disabled: false
+dockerfile: .oss-scanner/Dockerfile
