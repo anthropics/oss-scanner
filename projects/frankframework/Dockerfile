@@ -43,7 +43,7 @@ WORKDIR /src
 
 # Normalize mvnw line endings (checked out with CRLF on Windows hosts would
 # otherwise break its "#!/bin/sh" shebang) and make sure it is executable.
-# RUN sed -i 's/\r$//' mvnw && chmod +x mvnw
+RUN sed -i 's/\r$//' mvnw && chmod +x mvnw
 
 # Build the entire default reactor (see the "default-modules" profile in
 # pom.xml). This pre-installs/pre-fetches every Maven dependency needed by
@@ -62,4 +62,4 @@ RUN ./mvnw --batch-mode --no-transfer-progress -T1 -Dmaven.repo.local=/root/.m2/
 		clean package
 
 # The scan has no network. Make every later Maven run offline.
-RUN echo "-o" >> /src.mvn/maven.config
+RUN echo "-o" >> /src/.mvn/maven.config
