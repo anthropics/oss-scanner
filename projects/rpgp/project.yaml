@@ -1,0 +1,13 @@
+# rPGP: a pure Rust implementation of OpenPGP (RFC 9580). The Dockerfile and
+# threat_model.md sit next to this file, so no `dockerfile:` / `threat_model:`
+# keys are set.
+
+repo: https://github.com/rpgp/rpgp#main
+primary_contact: me@dignifiedquire.com
+homepage: https://github.com/rpgp/rpgp
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+disabled: false

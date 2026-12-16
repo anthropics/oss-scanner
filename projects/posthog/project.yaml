@@ -1,0 +1,14 @@
+# The ONE git repository to scan. PostHog/posthog-foss is a generated mirror of this repository with ee/ removed.
+repo: https://github.com/PostHog/posthog#master
+
+# The address published in https://posthog.com/.well-known/security.txt
+primary_contact: security-reports@posthog.com
+
+homepage: https://posthog.com
+
+disabled: false
+
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md

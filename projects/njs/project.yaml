@@ -1,0 +1,8 @@
+# njs (NGINX JavaScript): dynamic scripting modules and JavaScript runtime for NGINX.
+repo: https://github.com/nginx/njs#master
+primary_contact: xeioexception@gmail.com
+auto_ccs:
+  - xeioex@nginx.com
+  - devrep@nginx.com
+homepage: https://nginx.org/en/docs/njs/
+disabled: false

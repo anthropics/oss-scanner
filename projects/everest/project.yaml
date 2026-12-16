@@ -1,0 +1,17 @@
+# EVerest: open-source firmware stack for EV charging stations (LF Energy).
+repo: https://github.com/EVerest/EVerest#main
+
+# The private security list named in the project's security policy:
+# https://everest.github.io/nightly/project/governance/security.html
+primary_contact: everest-security@lists.lfenergy.org
+
+homepage: https://everest.github.io
+
+# Everything goes to GitHub private vulnerability reporting; the security list also gets high and critical.
+output_format:
+  email:
+    min_severity: high
+  github_security_advisory:
+    min_severity: low
+
+disabled: false

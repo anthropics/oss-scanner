@@ -1,0 +1,7 @@
+# ce-router: the HTTP front door for Compiler Explorer's compile requests on godbolt.org, routing them to
+# queues or backends. The Dockerfile and threat model live in the repository.
+repo: https://github.com/compiler-explorer/ce-router#main
+primary_contact: matt@godbolt.org
+homepage: https://godbolt.org
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md

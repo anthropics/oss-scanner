@@ -1,0 +1,7 @@
+# PrestaShop core, on the maintenance branch of the latest release line (bump the branch when a new line ships).
+# A project scans one branch; 8.2.x, the other supported line, is covered by asking every report whether it is
+# affected too (see threat_model.md).
+repo: https://github.com/PrestaShop/PrestaShop#9.2.x
+primary_contact: security-core@prestashop.com
+homepage: https://www.prestashop-project.org
+disabled: false

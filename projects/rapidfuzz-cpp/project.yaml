@@ -1,0 +1,5 @@
+repo: https://github.com/rapidfuzz/rapidfuzz-cpp#main
+primary_contact: oss@maxbachmann.de
+homepage: https://rapidfuzz.github.io/rapidfuzz-cpp/
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md

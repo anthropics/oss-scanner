@@ -1,0 +1,8 @@
+repo: https://github.com/0xCUB3/wBlock#main
+primary_contact: skula@mit.edu
+homepage: https://skula.me/project/wblock/
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none

@@ -1,0 +1,16 @@
+repo: https://github.com/apache/tika#main
+
+primary_contact: private@tika.apache.org
+
+auto_ccs:
+  - tallison@apache.org
+
+homepage: https://tika.apache.org
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false

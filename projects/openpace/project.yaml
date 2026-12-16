@@ -1,0 +1,8 @@
+repo: https://github.com/frankmorgner/openpace#master
+primary_contact: frankmorgner@gmail.com
+homepage: https://frankmorgner.github.io/openpace/
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
