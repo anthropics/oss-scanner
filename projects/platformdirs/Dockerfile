@@ -13,4 +13,6 @@ RUN pip install --upgrade pip \
     && pip install -e . --group test \
     && pip wheel --no-deps --wheel-dir /opt/wheels .
 
-RUN python -m pytest tests -q
+# As an ordinary user, like upstream CI: the site-directory tests take a different path for root.
+RUN useradd --create-home tester \
+    && runuser -u tester -- python -m pytest tests -q -p no:cacheprovider
