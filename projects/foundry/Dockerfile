@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Trixie supports the ARM64 wheel for Foundry's pinned Z3 version.
-FROM rust:1.98-trixie
+FROM rust:1.100-trixie
 
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
