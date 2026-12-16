@@ -1,4 +1,4 @@
-# Scanner image for https://github.com/extphprs/ext-php-rs (master).
+# Scanner image for https://github.com/extphprs/ext-php-rs (main).
 #
 # The audit runs offline, so this build compiles a debug PHP (ZEND_DEBUG assertions on) with the embed SAPI, fetches
 # every crate, and builds the workspace and its test binaries with the feature set the repository's embed CI lane uses.
