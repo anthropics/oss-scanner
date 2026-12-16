@@ -1,4 +1,4 @@
-FROM golang:1.27.2-trixie
+FROM golang:1.27-trixie
 
 ENV DEBIAN_FRONTEND=noninteractive \
     CGO_ENABLED=1 \
