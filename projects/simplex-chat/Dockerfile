@@ -45,7 +45,7 @@ RUN curl --proto '=https' --tlsv1.2 -fsSL -o /tmp/tools.zip \
     && yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
 
 # With the default heap, which it takes from Gradle's 2 GB, the Kotlin compiler runs out of memory on :common.
-RUN mkdir -p /root/.gradle && echo 'kotlin.daemon.jvmargs=-Xmx8g' > /root/.gradle/gradle.properties
+RUN mkdir -p /root/.gradle && echo 'kotlin.daemon.jvmargs=-Xmx4g' > /root/.gradle/gradle.properties
 
 COPY . /src
 WORKDIR /src
@@ -71,7 +71,8 @@ RUN printf '%s\n' \
     && rm /tmp/resolve-all.gradle
 
 # The desktop JNI library links libsimplex.so, which is not built here, so its CMake step is skipped.
-RUN ./gradlew --no-daemon \
+# Compiling every target in one run needs more heap than the image keeps as its default.
+RUN ./gradlew --no-daemon -Pkotlin.daemon.jvmargs=-Xmx8g \
       :common:compileTestKotlinDesktop :desktop:compileKotlinJvm -x cmakeBuildAndCopy \
       :android:compileFossDebugUnitTestKotlin :android:compileGoogleDebugUnitTestKotlin
 
