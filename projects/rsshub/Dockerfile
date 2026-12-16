@@ -2,7 +2,7 @@
 # .github/workflows/test.yml: install with the frozen lockfile, rebuild native dependencies, fetch the Chromium that
 # Patchright-based routes drive, build the route registry and the server bundle, then run the unit tests against a
 # local Redis as a smoke test.
-FROM node:24-trixie
+FROM node:26-trixie
 ENV DEBIAN_FRONTEND=noninteractive \
     CI=true \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
@@ -10,7 +10,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates git python3 build-essential redis-server \
     && rm -rf /var/lib/apt/lists/*
-RUN corepack enable
+RUN npm install -g corepack@latest && corepack enable pnpm
 
 # scanner contract: the checkout lives inside the image, at /src
 COPY . /src
