@@ -13,7 +13,7 @@ WORKDIR /src
 # offline audit can compile and run tests. Studio (webapp), packaging and the e2e/load-test modules are skipped: Studio
 # sources stay readable under /src/studio, they just are not built.
 RUN ./mvnw -B -q install -DskipTests -Dmaven.javadoc.skip=true \
-      -pl '!studio,!package,!coverage,!e2e,!e2e-ha,!load-tests,!gremlin-consumer-it' -am
+      -pl '!studio,!package,!coverage,!e2e,!e2e-ha,!load-tests,!bench,!gremlin-consumer-it' -am
 
 # Run a few fast engine tests online, so Surefire's JUnit provider lands in ~/.m2 and the offline audit can run tests too,
 # then once more with Maven offline to prove it. A failing test must not abort the build.
