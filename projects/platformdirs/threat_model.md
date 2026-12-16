@@ -47,7 +47,7 @@ lower priority unless they expose a production-library defect.
 ## How to exercise the image
 
 The repository is at `/src`, installed in editable mode in `/opt/venv`, which is on `PATH`. A built wheel is available
-under `/opt/wheels`. Run `python -m pytest tests`.
+under `/opt/wheels`. Run `runuser -u tester -- python -m pytest tests -p no:cacheprovider`; a few tests fail as root.
 
 Use the public API in a temporary directory. Instantiate each platform class with crafted names and a patched
 environment, enable `ensure_exists`, and record the returned path, ownership and mode. For filesystem races, run the
