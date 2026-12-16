@@ -1,0 +1,21 @@
+# Tamga Network: open-source TypeScript libraries and reference services for an EU-aligned (eIDAS 2.0 / EUDI) digital
+# credential trust network: SD-JWT VC, ISO mdoc, OpenID4VCI / OpenID4VP, signed trust lists, a reference verifier and the
+# trust list publisher. Published on npm as @tamga-network/*.
+repo: https://github.com/tamga-network/tamga-network#main
+
+# The security alias SECURITY.md gives.
+primary_contact: security@tamga.network
+
+homepage: https://tamga.network
+
+# Reports go by email. GitHub private vulnerability reporting is not enabled on the repository yet, so the advisory
+# channel stays off.
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
+
+# The Dockerfile and threat_model.md are next to this file, so dockerfile: and threat_model: are omitted.
