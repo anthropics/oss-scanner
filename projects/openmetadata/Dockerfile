@@ -14,7 +14,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PATH=/opt/maven/bin:$PATH
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl git make \
+    && apt-get install -y --no-install-recommends ca-certificates curl git make python3 \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
