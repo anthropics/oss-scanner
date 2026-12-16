@@ -1,7 +1,7 @@
 FROM rust:1.99-bookworm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      ca-certificates clang cmake git libclang-dev libssl-dev lld \
+      ca-certificates clang cmake git libclang-dev libprotobuf-dev libssl-dev lld \
       pkg-config protobuf-compiler python3 unzip \
     && rm -rf /var/lib/apt/lists/*
 
