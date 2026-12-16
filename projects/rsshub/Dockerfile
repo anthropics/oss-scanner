@@ -5,19 +5,18 @@
 FROM node:26-trixie
 ENV DEBIAN_FRONTEND=noninteractive \
     CI=true \
-    COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates git python3 build-essential redis-server \
     && rm -rf /var/lib/apt/lists/*
-RUN npm install -g corepack@latest && corepack enable pnpm
 
 # scanner contract: the checkout lives inside the image, at /src
 COPY . /src
 WORKDIR /src
 
-# pnpm comes from the packageManager pin in package.json; `corepack install` caches it for offline use.
-RUN corepack install && pnpm install --frozen-lockfile && pnpm rb
+# pnpm comes from the packageManager pin in package.json.
+RUN npm install -g "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1].split('+')[0]")" \
+    && pnpm install --frozen-lockfile && pnpm rb
 
 # Chromium (and its system libraries) for the routes that render pages with Patchright, fetched while the network
 # is up. Optional: most routes never start a browser.
