@@ -1,0 +1,13 @@
+repo: https://github.com/raphw/byte-buddy#master
+
+primary_contact: rafael.wth@gmail.com
+
+homepage: https://bytebuddy.net
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: low
+
+disabled: false
