@@ -34,4 +34,5 @@ The canonical policy is SECURITY.md in the repository root. This file summarizes
 - Anything that requires control of the calling code, the build configuration, the Java agent itself, the JVM or the local account that runs it.
 - Running an untrusted Java agent or build plugin. That is full trust by design.
 - Bugs in the JDK, in ASM or in JNA, unless Byte Buddy's use of them causes the issue.
+- Outdated or vulnerable versions of Maven or Gradle libraries that `byte-buddy-maven-plugin` and `byte-buddy-gradle-plugin` compile against. Those libraries are largely provided at runtime by the Maven or Gradle installation that runs the plugin, so the versions used when building the plugins are, to a large degree, not what users run.
 - Behavior on JDK versions or VMs that are not supported, and features that are marked experimental.
