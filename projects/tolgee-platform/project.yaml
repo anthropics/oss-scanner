@@ -1,0 +1,9 @@
+repo: https://github.com/tolgee/tolgee-platform#main
+primary_contact: security@tolgee.io
+homepage: https://tolgee.io
+disabled: false
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
