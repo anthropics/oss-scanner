@@ -1,0 +1,19 @@
+# The official plgd hub repository.
+repo: https://github.com/plgd-dev/hub#main
+
+# Public security contact; receives vulnerability reports.
+primary_contact: security@plgd.dev
+
+homepage: https://plgd.dev
+
+disabled: false
+
+# Dockerfile and threat model are maintained in the upstream repository.
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory: # GitHub private vulnerability reporting
+    min_severity: low
