@@ -1,3 +1,8 @@
 repo: https://github.com/modxcms/revolution#3.x
 primary_contact: revo-security@modx.com
 homepage: https://modx.com/
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: low
