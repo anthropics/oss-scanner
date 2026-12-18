@@ -1,0 +1,11 @@
+repo: https://github.com/totaldrop-app/totaldrop-core#main
+primary_contact: security@totaldrop.app
+auto_ccs:
+  - hello@totaldrop.app
+  - ozicoke@gmail.com
+homepage: https://totaldrop.app
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: medium
