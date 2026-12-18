@@ -1,0 +1,22 @@
+repo: https://github.com/a2aproject/a2a-java#main
+
+primary_contact: ehugonne@redhat.com
+
+auto_ccs:
+  - kkhan@redhat.com
+  - jmesnil@redhat.com
+  - smaestri@redhat.com
+
+homepage: https://github.com/a2aproject/a2a-java
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: low
+
+disabled: false
+
+# The Dockerfile is kept here beside project.yaml, so no dockerfile key is set.
+# The threat model lives in the repository's SECURITY.md (section "Threat Model").
+threat_model: SECURITY.md
