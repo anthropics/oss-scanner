@@ -24,7 +24,10 @@ RUN bun install --frozen-lockfile
 # build instead of leaving the offline audit without it). openapi-generator downloads its JAR on its first run here.
 RUN NODE_OPTIONS='--max-old-space-size=4096' DUCKDB_BAKE_STRICT=1 bun run build
 
-# The server's unit tests (packages/server/src/**/*.spec.ts), so you know the image works. A failing test must not
-# abort the build. The component tests (tests/component, tests/conformance) also run offline; the integration tests
-# need external databases and do not.
-RUN cd packages/server && (NODE_ENV=test bun run test:unit || echo "WARNING: server unit tests reported failures")
+# A smoke check, not the suite: two spec files that show the image works, the authorize bypass header's handling and
+# the DuckDB lockdown (which runs DuckDB with the baked extensions). A failing test must not abort the build. The full
+# unit suite (`bun run test:unit`) and the component tests (`bun run test:component`) also run offline in this image,
+# but take too long for the build; the integration tests need external databases.
+RUN cd packages/server && (NODE_ENV=test bun test --timeout 100000 \
+      src/authorize_bypass_header.spec.ts src/service/duckdb_lockdown.spec.ts \
+    || echo "WARNING: server smoke tests reported failures")
