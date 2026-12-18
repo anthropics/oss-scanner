@@ -1,0 +1,4 @@
+repo: https://github.com/apache/juneau#master
+primary_contact: private@juneau.apache.org
+homepage: https://juneau.apache.org
+disabled: false
