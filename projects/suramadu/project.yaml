@@ -1,0 +1,11 @@
+repo: https://github.com/manticore-projects/suramadu#master
+primary_contact: support@manticore-projects.com
+homepage: https://manticore-projects.com
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: high
+disabled: false
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
