@@ -1,0 +1,9 @@
+repo: https://github.com/justbecauseph/lampas-launcher#main
+primary_contact: awkwardusername@gmail.com
+homepage: https://skyfall.lampas.town
+disabled: false
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: low
