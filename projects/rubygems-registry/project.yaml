@@ -1,5 +1,5 @@
 repo: https://github.com/rubygems/rubygems.org#master
-primary_contact: gem-security@rubygems.org
+primary_contact: security@rubygems.org
 homepage: https://rubygems.org
 pgp: |
   -----BEGIN PGP PUBLIC KEY BLOCK-----
