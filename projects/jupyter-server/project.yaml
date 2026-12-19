@@ -1,0 +1,13 @@
+# Jupyter Server: the backend of JupyterLab, Jupyter Notebook and JupyterHub single-user servers.
+repo: https://github.com/jupyter-server/jupyter_server#main
+
+# Jupyter's address for reporting security issues.
+primary_contact: security@jupyter.org
+
+homepage: https://jupyter-server.readthedocs.io
+
+disabled: false
+
+output_format:
+  email:
+    min_severity: medium
