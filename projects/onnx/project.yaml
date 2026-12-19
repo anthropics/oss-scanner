@@ -1,5 +1,5 @@
 repo: https://github.com/onnx/onnx#main
-primary_contact: fehlner@arcor.de
+primary_contact: onnx-security@lists.lfaidata.foundation
 homepage: https://onnx.ai/
 output_format:
   email:
