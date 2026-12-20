@@ -1,6 +1,8 @@
 repo: https://github.com/openssh/openssh-portable/
-primary_contact: dtucker@dtucker.net
-# Uncomment once set up.
-#auto_ccs:
-#  - openssh@openssh.org
+primary_contact: openssh@openssh.com
+auto_ccs:
+  - dtucker@dtucker.net
+  - djm@mindrot.org
 homepage: https://openssh.org
+dockerfile: contrib/oss-scanner/Dockerfile
+threat_model: contrib/oss-scanner/threat_model.md
