@@ -19,7 +19,10 @@ and [security assurance case](https://github.com/onnx/onnx/blob/main/docs/Assura
 
 Relevant tests are under `tests/python/`, including checker, external-data,
 shape-inference, and version-converter tests. Fuzz targets are under
-`onnx/fuzz/`.
+`onnx/fuzz/`; `atheris` is installed, so a harness can be run directly, for
+example `python onnx/fuzz/fuzz_checker.py -runs=1000`. The extension is built
+with debug info and frame pointers (no sanitizer). After changing C++ code,
+rebuild offline with `pip install --no-build-isolation -e .` from `/src`.
 
 Reports should identify the affected API, a model or input that reproduces
 the behavior, the supported ONNX versions affected, and the practical impact.
