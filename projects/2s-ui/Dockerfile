@@ -18,3 +18,9 @@ ENV CGO_ENABLED=1 \
     BUILD_TAGS=with_quic,with_grpc,with_utls,with_acme,with_gvisor,http2legacy,badlinkname,tfogo_checklinkname0,with_tailscale,with_cloudflared,with_openconnect,with_openvpn,with_usbip
 RUN go build -buildvcs=false -tags "$BUILD_TAGS" -ldflags="-checklinkname=0" -o /src/sui . \
  && go test -buildvcs=false -tags "$BUILD_TAGS" -ldflags="-checklinkname=0" ./...
+
+# The upstream CI runs tools/check with --no-shell. Exercise the built
+# environment with only loopback available, including uncached Go tests.
+RUN --network=none test -x /src/sui && test -s web/html/index.html && test -s sub/dashboard/index.html \
+ && go test -count=1 -buildvcs=false -tags "$BUILD_TAGS" -ldflags="-checklinkname=0" ./... \
+ && cd frontend && npm run build
