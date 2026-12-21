@@ -3,6 +3,7 @@ repo: https://github.com/frankframework/frankframework
 primary_contact: security@frankframework.org
 auto_ccs:
   - erik@frankframework.org
+  - niels@frankframework.org
 
 homepage: https://frankframework.org/
 
