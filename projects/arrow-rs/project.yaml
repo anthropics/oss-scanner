@@ -1,0 +1,3 @@
+repo: https://github.com/apache/arrow-rs
+primary_contact: security@apache.org
+threat_model: SECURITY.md
