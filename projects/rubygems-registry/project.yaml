@@ -1,0 +1,25 @@
+repo: https://github.com/rubygems/rubygems.org#master
+primary_contact: security@rubygems.org
+homepage: https://rubygems.org
+pgp: |
+  -----BEGIN PGP PUBLIC KEY BLOCK-----
+
+  mDMEakSeIxYJKwYBBAHaRw8BAQdAgon28ATckQflRl3HMSueflynzkCbhVWyYws3
+  0LSVWwW0LUdlbSBTZWN1cml0eSBUZWFtIDxnZW0tc2VjdXJpdHlAcnVieWdlbXMu
+  b3JnPoi1BBMWCgBdFiEEFZVY41vM+CCkjdt80XD5qeT7PXoFAmpEniMbFIAAAAAA
+  BAAObWFudTIsMi41KzEuMTIsMCwzAhsDBQkJZgGABQsJCAcCAiICBhUKCQgLAgQW
+  AgMBAh4HAheAAAoJENFw+ank+z16mqEBAKUAVEp91yS8TKgej4zNTbR0775tApw3
+  0hgHzZhOT9uwAQCGMwsTQZKAc1nVCd6zOVZyIITiBOW+U7h+iw5TJf5gALg4BGpE
+  niMSCisGAQQBl1UBBQEBB0DrSXx4/cnfyT45TvH7RdUULWfObtUaM6u6jK0GXCiR
+  YgMBCAeImgQYFgoAQhYhBBWVWONbzPggpI3bfNFw+ank+z16BQJqRJ4jGxSAAAAA
+  AAQADm1hbnUyLDIuNSsxLjEyLDAsMwIbDAUJCWYBgAAKCRDRcPmp5Ps9empZAP0c
+  qU2biehkJVsoxZNP6Dinrtj6nw8PLc+GJKOBQIZ21QD/TJxvzMxRQ4Yj6qieDzxo
+  wsWjGJ/e0S55GxXIOsIzxA0=
+  =UwOo
+  -----END PGP PUBLIC KEY BLOCK-----
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+disabled: false
