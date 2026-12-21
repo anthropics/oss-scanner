@@ -1,0 +1,12 @@
+# Hestia Control Panel is an open-source hosting control panel for Debian and Ubuntu servers (web, mail, DNS,
+# databases, backups, firewall). It runs with root privileges on internet-facing servers and separates the
+# accounts of many hosting customers on one machine, so authentication, authorization and command-injection
+# bugs cross tenant boundaries or lead to root.
+repo: https://github.com/hestiacp/hestiacp#main
+primary_contact: info@hestiacp.com
+homepage: https://hestiacp.com
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
