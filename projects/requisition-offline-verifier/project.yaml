@@ -1,0 +1,9 @@
+repo: https://github.com/ScriptKittyOS/Requisition-Offline-Verifier
+primary_contact: security@scriptkittyos.com
+homepage: https://github.com/ScriptKittyOS/Requisition-Offline-Verifier
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+disabled: false
