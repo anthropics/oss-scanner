@@ -5,8 +5,10 @@
 repo: https://github.com/hestiacp/hestiacp#main
 primary_contact: info@hestiacp.com
 homepage: https://hestiacp.com
+# Findings arrive as private GitHub security advisories, the channel SECURITY.md already names for reports.
+# No finding is sent by email; build problems still go to primary_contact.
 output_format:
   email:
-    min_severity: low
-  github_security_advisory:
     min_severity: none
+  github_security_advisory:
+    min_severity: low
