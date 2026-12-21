@@ -1,0 +1,10 @@
+repo: https://github.com/ConSol-Monitoring/snclient
+primary_contact: sven.nierlein@consol.de
+homepage: https://omd.consol.de/docs/snclient/
+disabled: false
+dockerfile: t/oss-scanner/Dockerfile
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: high
