@@ -73,7 +73,8 @@ Out of scope:
 - Medium:
   - denial of service from untrusted data with a schema that follows `docs/security.md`: super-linear time in
     Ajv's own code, an uncaught exception, or stack exhaustion on data without circular references;
-  - ReDoS through a `$data` pattern (precedent: CVE-2025-69873, rated medium);
+  - ReDoS through a `$data` value on a path that ignores `code.regExp` (precedent: CVE-2025-69873, rated
+    medium);
   - code execution or prototype pollution from an untrusted schema (precedent: CVE-2020-15366, rated medium).
 - Low: wrong error objects, messages or `instancePath`; a validator that rejects data its schema accepts.
 
@@ -82,6 +83,8 @@ Out of scope:
 - Stack overflow or slow compilation from untrusted schemas.
 - ReDoS from `pattern`, `patternProperties` or `format` in trusted schemas, the cost of `uniqueItems`, and
   slow validation with `allErrors: true`: `docs/security.md` documents all of them.
+- ReDoS through a `$data` pattern with the default engine: `code.regExp` set to RE2 is the mitigation of
+  CVE-2025-69873 (`docs/security.md`, "ReDoS attack").
 - Circular references in data or schemas (`docs/security.md`).
 - The need for `unsafe-eval` under a Content Security Policy (`docs/security.md`; standalone code avoids it).
 - Faults in user keywords, user formats, `code.process`, `code.regExp`, `loadSchema` and `ajv-formats`.
