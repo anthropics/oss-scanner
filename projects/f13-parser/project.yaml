@@ -1,0 +1,12 @@
+# F13 Parser: the document parsing microservice of F13, the open-source AI assistant for public administration.
+repo: https://gitlab.opencode.de/f13/microservices/parser.git#main
+primary_contact: f13-sicherheit@pd-g.de
+auto_ccs:
+  - david.moch@pd-g.de
+homepage: https://f13-os.de
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+disabled: false
