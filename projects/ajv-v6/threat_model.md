@@ -3,7 +3,8 @@
 ## What Ajv 6 does and where untrusted input enters
 
 This is the `v6` branch of Ajv, published on npm as `ajv@6` (dist-tag `legacy`). It validates data against
-JSON Schema draft-07, draft-06 and, with its meta-schema and the `schemaId` option, draft-04. It compiles each schema into a
+JSON Schema draft-07 and, with their meta-schemas, draft-06 and draft-04 (draft-04 also with the `schemaId`
+option). It compiles each schema into a
 JavaScript function: the keyword code comes from the doT templates in `lib/dot/`, which `npm run build` compiles
 into `lib/dotjs/`, and `lib/compile/index.js` evaluates the assembled code with `new Function`. Applications use
 the validators on data from the network: request bodies, API payloads, messages, configuration.
@@ -19,8 +20,8 @@ Trusted, as application code (`README.md`, "Untrusted schemas"):
 - options, custom keywords (`addKeyword`), formats added with `addFormat`, `processCode`, `regExp`,
   `serialize` and `loadSchema`.
 
-An untrusted schema may cause denial of service, but never code execution or prototype pollution, as the
-advisory of CVE-2020-15366 states.
+The worst case of an untrusted schema should be denial of service, not code execution (advisory of
+CVE-2020-15366).
 
 ## Components that matter most / least
 
@@ -31,8 +32,8 @@ Most:
 - `lib/compile/index.js` and `lib/compile/util.js`: code assembly and escaping (`toQuotedString`,
   `escapeQuotes`, `getProperty`, `getPathExpr`, `getData`). Any path by which a schema value or a data value
   reaches generated code unescaped.
-- `$data` resolution (`getData` in `lib/compile/util.js`, `lib/data.js`); data mutation by `removeAdditional`,
-  `useDefaults` and `coerceTypes`.
+- `$data` resolution (`getData` in `lib/compile/util.js`) and the keywords that accept it (`lib/data.js`);
+  data mutation by `removeAdditional`, `useDefaults` and `coerceTypes`.
 - `lib/compile/formats.js`: the built-in formats and their lookup by name.
 - `lib/compile/resolve.js`, `lib/compile/schema_obj.js` and `lib/ajv.js`: `$ref` and `$id` resolution, schema
   registry.
@@ -47,7 +48,8 @@ Out of scope:
 
 ## How to exercise it
 
-- `/src` is built: `lib/dotjs/` is generated, and `require("/src")` is the `Ajv` class.
+- `/src` is built: `lib/dotjs/` is generated, and `require("/src")` is the `Ajv` class. The tests load
+  `lib/`: after a change under `lib/dot/`, run `npm run build` to regenerate `lib/dotjs/`.
 - `npm run test-spec` runs the whole suite offline, with the JSON-Schema-Test-Suite submodule checked out;
   `AJV_FAST_TEST=true` drops most option combinations. One file: `npx mocha spec/issues/<file>.spec.js`.
   `npm test` runs the linters first: use `npm run test-spec`.
