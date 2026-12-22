@@ -21,13 +21,14 @@ Trusted, as application code (`docs/security.md`, "Untrusted schemas"):
 - schemas, including referenced schemas and schemas returned by `loadSchema`;
 - options, custom keywords, formats, `code.process`, `code.regExp` and `loadSchema`.
 
-An untrusted schema may cause denial of service, but never code execution or prototype pollution, as the
-advisory of CVE-2020-15366 states.
+The worst case of an untrusted schema should be denial of service, not code execution (advisory of
+CVE-2020-15366).
 
 ## Components that matter most / least
 
 Most:
 
+- `lib/core.ts`: the `Ajv` class, its registries (`formats`, `schemas`, `refs`) and option defaults.
 - `lib/compile/codegen/`: code generation and escaping (`_`, `str`, `safeStringify`, `getProperty`, `Name`).
   Any path by which a schema value or a data value reaches generated code unescaped.
 - `lib/compile/validate/` and `lib/vocabularies/`: keyword code; `$data` resolution (`getData` in
@@ -50,7 +51,8 @@ Out of scope:
 ## How to exercise it
 
 - `/src` is built: `require("/src")` is the draft-07 `Ajv` class; `/src/dist/2019`, `/src/dist/2020`,
-  `/src/dist/jtd` and `/src/dist/standalone` are the other entry points.
+  `/src/dist/jtd` and `/src/dist/standalone` are the other entry points. The tests and `require("/src")`
+  load `dist/`: after a change under `lib/`, run `npm run build`.
 - `npm run test-spec` runs the whole suite offline, with the JSON-Schema-Test-Suite and json-typedef-spec
   submodules checked out; `AJV_FULL_TEST=true` adds option combinations. One file:
   `TS_NODE_PROJECT=spec/tsconfig.json npx mocha -r ts-node/register spec/issues/<file>.spec.ts`.
