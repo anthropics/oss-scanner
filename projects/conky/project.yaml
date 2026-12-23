@@ -1,0 +1,12 @@
+# Conky: light-weight system monitor for X11, Wayland, terminals and HTTP.
+repo: https://github.com/brndnmtthws/conky#main
+
+primary_contact: github@brenden.brndn.io
+
+homepage: https://conky.cc
+
+output_format:
+  email:
+    min_severity: medium
+
+disabled: false
