@@ -1,0 +1,4 @@
+repo: https://github.com/oschwald/maxminddb-golang
+primary_contact: oschwald@gmail.com
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
