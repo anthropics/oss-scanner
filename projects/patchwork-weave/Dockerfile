@@ -11,7 +11,8 @@
 #   cd /src && bundle exec rspec spec/requests/oauth/introspection_spec.rb
 #   cd /src && bundle exec rspec                                 # the RSpec suite
 #   cd /src && bin/rails test                                    # the Minitest suite; system tests use headless Chromium
-FROM ruby:4.0.7-trixie
+# Keep the Ruby version equal to .ruby-version in the Weave repository: the Gemfile accepts only that version.
+FROM ruby:4.0.10-trixie
 
 # The test databases connect to localhost with PGUSER and PGPASSWORD. HASHID_SALT stands in for the salt in the
 # encrypted credentials, which the image does not have. SE_OFFLINE keeps Selenium Manager to the driver installed here.
@@ -30,13 +31,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       postgresql postgresql-contrib libpq-dev \
       libyaml-dev libssl-dev libargon2-dev \
       chromium chromium-driver \
+      libvips42t64 libheif-plugin-libde265 poppler-utils \
     && rm -rf /var/lib/apt/lists/*
 
 # Chromium won't start as root without --no-sandbox; Debian's launcher reads extra flags from /etc/chromium.d.
 RUN echo 'export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --no-sandbox"' > /etc/chromium.d/no-sandbox
 
 # The JavaScript is bundled with Rollup through Bun.
-COPY --from=oven/bun:1 /usr/local/bin/bun /usr/local/bin/bun
+COPY --from=oven/bun:1.4.3 /usr/local/bin/bun /usr/local/bin/bun
 
 # weave-services-start starts PostgreSQL on its default local port.
 RUN printf '%s\n' '#!/bin/sh' 'set -e' \
