@@ -2,3 +2,8 @@ repo: https://github.com/patchworklabsorg/weave#main
 primary_contact: jasper@patchworklabs.org
 homepage: https://patchworklabs.org
 disabled: false
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: low
