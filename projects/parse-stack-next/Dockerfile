@@ -20,7 +20,8 @@
 #   - transaction_integration_test.rb fails now and then: Parse Server can answer a parallel transaction with a
 #     transient error (NoSuchTransaction). Run it again.
 FROM parseplatform/parse-server:9.12.0 AS parse-server
-FROM mongo:9 AS mongo
+# mongod is copied out of this image, so its base must not need a newer glibc than the final stage has.
+FROM mongo:9.0.2-noble AS mongo
 FROM node:24-trixie-slim AS node
 
 FROM ruby:3.4-trixie
