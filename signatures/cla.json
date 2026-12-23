@@ -8495,6 +8495,14 @@
       "created_at": "2026-12-23T12:39:18Z",
       "repoId": 1410719150,
       "pullRequestNo": 1854
+    },
+    {
+      "name": "Pierre-Sassoulas",
+      "id": 5493666,
+      "comment_id": 7995330620,
+      "created_at": "2026-12-23T13:58:55Z",
+      "repoId": 1410719150,
+      "pullRequestNo": 1855
     }
   ]
 }
