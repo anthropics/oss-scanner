@@ -36,7 +36,7 @@ RUN rustup show active-toolchain \
 
 ENV CARGO_NET_OFFLINE=true
 
-RUN cargo build --locked -p ardia-app --bin ardia \
+RUN cargo build --locked -p ardia-app --features bin --bin ardia \
     && cargo test --locked --manifest-path packages/core-rs/Cargo.toml --workspace \
     && cargo test --locked --lib \
       -p ardia-content-rules \
