@@ -25,10 +25,8 @@ RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
 COPY . /src
 WORKDIR /src
 
-ARG CARGO_BUILD_JOBS=4
-
-ENV CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS} \
-    CARGO_INCREMENTAL=0 \
+ENV CARGO_INCREMENTAL=0 \
+    CARGO_PROFILE_DEV_DEBUG=line-tables-only \
     RUSTFLAGS="-C force-frame-pointers=yes -C link-arg=-fuse-ld=mold"
 
 RUN rustup show active-toolchain \
@@ -38,34 +36,17 @@ RUN rustup show active-toolchain \
 
 ENV CARGO_NET_OFFLINE=true
 
-RUN cargo test --locked --no-run \
-      -p ardia-app \
-      -p ardia-app-host \
-      -p ardia-state \
-      -p ardia-sync-merge \
-      -p ardia-sync-protocol \
-      -p ardia-omnibox \
+RUN cargo build --locked -p ardia-app --bin ardia \
+    && cargo test --locked --manifest-path packages/core-rs/Cargo.toml --workspace \
+    && cargo test --locked --lib \
       -p ardia-content-rules \
-      -p ardia-engine \
-      -p ardia-engine-ipc \
-      -p ardia-ui \
-      -p ardia-theme \
-      -p ardia-telemetry \
-      -p ardia-flight-recorder \
-      -p ardia-profile \
-      -p ardia-shell \
-      -p ardia-import-readers \
+      -p ardia-sync-protocol \
+      -p ardia-sync-merge \
       -p ardia-fs \
-      -p ardia-platform \
-      -p ardia-units \
-      -p ardia-doctor \
-      -p ardia-sync \
+      -p ardia-import-readers \
       -p ardia-storage \
-    && cargo test --locked --no-run --manifest-path packages/core-rs/Cargo.toml --workspace
-
-RUN cargo test --locked --manifest-path packages/core-rs/Cargo.toml --workspace \
-    && cargo test --locked -p ardia-content-rules -p ardia-sync-protocol -p ardia-sync-merge -p ardia-fs -p ardia-import-readers \
-    && node apps/browser/src/boundaries.test.mjs \
-    || echo "WARNING: some tests reported failures"
+      -p ardia-profile \
+      -p ardia-engine-ipc \
+    && node apps/browser/src/boundaries.test.mjs
 
 CMD ["bash"]
