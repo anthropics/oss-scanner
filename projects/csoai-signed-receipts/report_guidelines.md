@@ -1,0 +1,2 @@
+# Reports
+One root cause per private report. Include exact affected revision, affected public API, preconditions, expected vs observed behavior and a synthetic reproduction with no live network or private inputs. Distinguish observed evidence from inference, and signature integrity from identity, authority and effect. State why severity is justified and whether tests were run. Do not include secrets or unnecessary personal data. No public disclosure, certification or claims of project-wide safety are requested.
