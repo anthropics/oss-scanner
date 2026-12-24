@@ -1,0 +1,4 @@
+repo: https://github.com/prebid/Prebid.js
+primary_contact: pmccann@prebid.org
+homepage: https://prebid.org/
+threat_model: THREAT_MODEL.md
