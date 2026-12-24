@@ -1,5 +1,5 @@
 repo: https://github.com/by-nir/aws-lambda-zig#main
-primary_contact: Nirlah@users.noreply.github.com
+primary_contact: nirlah@gmail.com
 homepage: https://github.com/by-nir/aws-lambda-zig
 dockerfile: .oss-scanner/Dockerfile
 threat_model: .oss-scanner/threat_model.md
