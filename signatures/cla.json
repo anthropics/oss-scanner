@@ -8599,6 +8599,14 @@
       "created_at": "2026-12-24T04:11:24Z",
       "repoId": 1410719150,
       "pullRequestNo": 1875
+    },
+    {
+      "name": "oshai",
+      "id": 2683969,
+      "comment_id": 8028788953,
+      "created_at": "2026-12-24T09:51:50Z",
+      "repoId": 1410719150,
+      "pullRequestNo": 1877
     }
   ]
 }
