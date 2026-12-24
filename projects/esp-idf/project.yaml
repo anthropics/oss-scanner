@@ -1,0 +1,76 @@
+repo: https://github.com/espressif/esp-idf#master
+primary_contact: bugbounty@espressif.com
+homepage: https://www.espressif.com/en/products/sdks/esp-idf
+pgp: |
+  -----BEGIN PGP PUBLIC KEY BLOCK-----
+
+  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
+  Y7M=
+  =khlr
+  -----END PGP PUBLIC KEY BLOCK-----
+output_format:
+  email:
+    min_severity: medium
+  github_security_advisory:
+    min_severity: none
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
