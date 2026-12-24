@@ -1,0 +1,11 @@
+repo: https://github.com/oshai/kotlin-logging#master
+primary_contact: ohadshai@gmail.com
+homepage: https://oshai.github.io/kotlin-logging/
+disabled: false
+output_format:
+  email:
+    min_severity: medium
+  github_security_advisory:
+    min_severity: none
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
