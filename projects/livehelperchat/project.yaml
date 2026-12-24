@@ -1,0 +1,6 @@
+repo: https://github.com/LiveHelperChat/livehelperchat#master
+primary_contact: info@livehelperchat.com
+auto_ccs:
+  - info@livehelperchat.com
+homepage: https://livehelperchat.com
+disabled: false
