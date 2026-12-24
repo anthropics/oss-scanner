@@ -1,0 +1,8 @@
+repo: https://github.com/signalwire/freeswitch#master
+primary_contact: security@signalwire.com
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+disabled: false
