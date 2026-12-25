@@ -17,8 +17,8 @@ x0x is a peer-to-peer network for AI agents. The `x0xd` daemon talks QUIC to oth
 - Self-update: `src/upgrade` and `crates/x0x-release`
 
 ## How to exercise it
-- `target/debug/x0xd` and `target/debug/x0x` are built with shipped features.
-- Run tests with `cargo nextest run --all-features -E 'test(name)'`. Daemon-backed tests are `#[ignore]`d.
+- `target/ci-hosted/x0xd` and `target/ci-hosted/x0x` are built with shipped features.
+- Run tests with `cargo nextest run --cargo-profile ci-hosted --lib -E 'test(name)'`. Use `--test <file>` in place of `--lib` for an integration test. Daemon-backed tests are `#[ignore]`d.
 - 23 library tests check failed writes by removing file permissions. They fail when run as root, and pass as any other user.
 - Local daemons: `x0xd --name alice --api-port 12701 --no-hard-coded-bootstrap`.
 - `fuzz/fuzz_targets` lists parsers that take untrusted bytes.
