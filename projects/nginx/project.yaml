@@ -1,0 +1,8 @@
+# nginx: HTTP and reverse proxy server, mail proxy server, and generic TCP/UDP proxy server.
+repo: https://github.com/nginx/nginx#master
+primary_contact: xeioex@nginx.com
+auto_ccs:
+  - pluknet@nginx.com
+  - devrep@nginx.com
+homepage: https://nginx.org
+disabled: false
