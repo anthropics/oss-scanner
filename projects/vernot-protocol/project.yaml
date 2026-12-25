@@ -1,0 +1,9 @@
+repo: https://github.com/cipherandrowhq/vernot-protocol#main
+primary_contact: security@cipherandrow.com
+homepage: https://vernot.dev
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+disabled: false
