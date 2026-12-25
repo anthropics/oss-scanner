@@ -1,0 +1,15 @@
+# libtiff: TIFF library and tools (https://libtiff.gitlab.io/libtiff/)
+repo: https://gitlab.com/libtiff/libtiff#master
+primary_contact: bobjfriesenhahn@gmail.com
+auto_ccs:
+  - rleigh@codelibre.net
+  - sulau@freenet.de
+  - theta682@gmail.com
+homepage: https://libtiff.gitlab.io/libtiff/
+output_format:
+  email:
+    min_severity: medium
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
