@@ -1,0 +1,18 @@
+# SCT (scylla-cluster-tests): ScyllaDB's framework for provisioning clusters on AWS, GCE, Azure, Kubernetes
+# and Docker, driving load and fault injection against them, and reporting results to Argus.
+
+repo: https://github.com/scylladb/scylla-cluster-tests#master
+
+primary_contact: fruch@scylladb.com
+
+homepage: https://github.com/scylladb/scylla-cluster-tests
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
+
+# The Dockerfile and threat_model.md are next to this file, so dockerfile: and threat_model: are omitted.
