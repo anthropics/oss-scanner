@@ -1,0 +1,16 @@
+# Sylius core, on 2.2: the lowest supported line of Sylius 2, where security fixes are applied first and merged upwards.
+# A project scans one branch; 2.3, the newer supported line, is covered by asking every report whether it is
+# affected too (see the threat model).
+repo: https://github.com/Sylius/Sylius#2.2
+primary_contact: security@sylius.com
+homepage: https://sylius.com
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+disabled: false
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
