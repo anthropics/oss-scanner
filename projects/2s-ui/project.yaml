@@ -1,0 +1,9 @@
+repo: https://github.com/shenaba/2s-ui#main
+primary_contact: shenabaa@gmail.com
+homepage: https://github.com/shenaba/2s-ui
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: medium
