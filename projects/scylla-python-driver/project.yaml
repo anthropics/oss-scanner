@@ -1,0 +1,18 @@
+# scylla-driver: ScyllaDB's Python driver for ScyllaDB and Apache Cassandra (PyPI: scylla-driver), with
+# shard-aware and tablet-aware routing and Cython-compiled protocol (de)serialization.
+
+repo: https://github.com/scylladb/python-driver#master
+
+primary_contact: fruch@scylladb.com
+
+homepage: https://scylladb.github.io/python-driver/
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
+
+# The Dockerfile and threat_model.md are next to this file, so dockerfile: and threat_model: are omitted.
