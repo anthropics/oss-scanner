@@ -1,0 +1,18 @@
+repo: https://github.com/frankframework/frankframework
+
+primary_contact: security@frankframework.org
+auto_ccs:
+  - erik@frankframework.org
+  - niels@frankframework.org
+
+homepage: https://frankframework.org/
+
+# REQUIRED: a Dockerfile (start from templates/Dockerfile) is required in one of two places:
+#   - in your repository (recommended), in which case you should provide the path of the file in your repo below
+#   - in this repository, next to this file, as projects/<name>/Dockerfile, in which case you should delete the line below
+# dockerfile: .oss-scanner/Dockerfile
+
+# Optional, but strongly recommended: a threat_model.md (start from templates/threat_model.md) goes in one of two places:
+#   - in your repository (recommended), in which case you should provide the path of the file in your repo below
+#   - in this repository, next to this file, as projects/<name>/threat_model.md, in which case you should delete the line below
+# threat_model: .oss-scanner/threat_model.md
