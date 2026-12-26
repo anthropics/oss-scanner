@@ -1,0 +1,20 @@
+# Malloy Publisher: the open-source server for the Malloy semantic modeling language. It loads Malloy packages and
+# serves their models and queries over REST and MCP to apps, notebooks and AI agents. A Bun and TypeScript monorepo.
+repo: https://github.com/malloydata/publisher#main
+
+# SECURITY.md asks for reports through GitHub private vulnerability reporting and gives no address; this is the
+# security alias of Credible Data, which maintains Publisher. Private vulnerability reporting is on, with oss-scanner
+# added as a trusted reporter.
+primary_contact: security@credibledata.com
+
+homepage: https://github.com/malloydata/publisher
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: low
+
+disabled: false
+
+# The Dockerfile and threat_model.md are next to this file, so dockerfile: and threat_model: are omitted.
