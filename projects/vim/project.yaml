@@ -1,0 +1,8 @@
+repo: https://github.com/vim/vim
+primary_contact: vim-security@googlegroups.com
+homepage: https://www.vim.org
+output_format:
+  email:
+    min_severity: none
+  github_security_advisory:
+    min_severity: high
