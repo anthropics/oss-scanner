@@ -1,0 +1,13 @@
+# Link (PawLink): a local social and pet-community app. Go/Gin REST + WebSocket API
+# (server/), Flutter client (frontend/) and a Rust photo-processing crate
+# (frontend/rust/link_core). Dockerfile, threat_model.md, report_guidelines.md and
+# patch_guidelines.md are kept beside this file, so no path keys are set.
+repo: https://github.com/Christina-Assistant/Link#main
+primary_contact: 18017120507@163.com
+disabled: false
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
