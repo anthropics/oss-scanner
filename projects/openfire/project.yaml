@@ -2,4 +2,8 @@ repo: https://github.com/igniterealtime/openfire#main
 primary_contact: security@igniterealtime.org
 homepage: https://igniterealtime.org
 dockerfile: Dockerfile
-
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: high
