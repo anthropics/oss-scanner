@@ -58,12 +58,15 @@ def load(project):
 
     config = validate.yaml.safe_load((directory / "project.yaml").read_text(encoding="utf-8"))
     repo, _, ref = config["repo"].partition("#")
+    clone = config.get("clone") or {}
     beside = {path.name for path in directory.iterdir()}
     return directory, Job(
         name=directory.name,
         repo=repo,
         ref=ref,
         dockerfile="" if "Dockerfile" in beside else config["dockerfile"],
+        clone_depth=clone.get("depth"),
+        clone_single_branch=bool(clone.get("single_branch")),
         **{
             field: "" if f"{field}.md" in beside else config.get(field) or check_build.DEFAULT_PATHS.get(field)
             for field in check_build.OPTIONAL_FILES

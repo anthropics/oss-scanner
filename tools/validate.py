@@ -25,6 +25,9 @@ Fields allowed in project.yaml:
         min_severity: low|medium|high|critical|none                   default low
       github_security_advisory:
         min_severity: low|medium|high|critical|none                   default none
+    clone:                              optional   git clone options (default: full clone)
+      depth: <integer >= 1>             optional
+      single_branch: true|false         optional
 
 A Dockerfile, a threat_model.md, a report_guidelines.md and a patch_guidelines.md may be next to
 project.yaml; no other file is allowed. Each one must live in exactly one place: either next to
@@ -52,7 +55,7 @@ PROJECTS = pathlib.Path(__file__).resolve().parent.parent / "projects"
 REQUIRED_KEYS = ("repo", "primary_contact")
 OPTIONAL_KEYS = (
     "auto_ccs", "homepage", "pgp", "disabled", "dockerfile", "threat_model", "report_guidelines", "patch_guidelines",
-    "output_format",
+    "output_format", "clone",
 )
 ALLOWED_KEYS = REQUIRED_KEYS + OPTIONAL_KEYS
 # Settings controlled by the scanner's operators. A pull request may not set them.
@@ -67,6 +70,7 @@ FILE_KEYS = {
 GUIDELINES_FILES = ("report_guidelines.md", "patch_guidelines.md")
 OUTPUT_CHANNELS = ("email", "github_security_advisory")
 SEVERITIES = ("low", "medium", "high", "critical", "none")
+CLONE_KEYS = ("depth", "single_branch")
 MAX_FILE_BYTES = 64 * 1024
 MAX_GUIDELINES_BYTES = 16 * 1024
 MAX_CONFIG_BYTES = 128 * 1024
@@ -184,6 +188,25 @@ def check_output_format(config):
             yield f"output_format.{channel}.min_severity must be one of: {', '.join(SEVERITIES)}"
 
 
+def check_clone(config):
+    """Yield a problem for each unknown key or invalid setting in clone."""
+    clone = config.get("clone")
+    if clone is None:
+        return
+    if not isinstance(clone, dict):
+        yield f"clone must be a mapping (allowed: {', '.join(CLONE_KEYS)})"
+        return
+    for key in clone:
+        if key not in CLONE_KEYS:
+            yield f"unknown clone field {key!r} (allowed: {', '.join(CLONE_KEYS)})"
+    depth = clone.get("depth")
+    if depth is not None and (isinstance(depth, bool) or not isinstance(depth, int) or depth < 1):
+        yield "clone.depth must be an integer >= 1"
+    single_branch = clone.get("single_branch")
+    if single_branch is not None and not isinstance(single_branch, bool):
+        yield "clone.single_branch must be true or false"
+
+
 def guidelines_problem(text):
     """Return why the text of a guidelines file is refused, or None.
 
@@ -247,6 +270,7 @@ def check_config(config, files):
         *check_addresses(config),
         *check_pgp(config),
         *check_output_format(config),
+        *check_clone(config),
         *check_files(config, files),
     ]
 
