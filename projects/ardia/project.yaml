@@ -1,0 +1,9 @@
+repo: https://github.com/ardia-browser/ardia#main
+primary_contact: pmantra16@gmail.com
+homepage: https://ardia.dev
+disabled: false
+output_format:
+  email:
+    min_severity: medium
+  github_security_advisory:
+    min_severity: high
