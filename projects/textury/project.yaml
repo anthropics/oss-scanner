@@ -1,0 +1,11 @@
+repo: https://github.com/derdilla/textury#main
+
+primary_contact: contact@derdilla.com
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
+threat_model: SECURITY.md
