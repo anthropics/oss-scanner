@@ -1,0 +1,13 @@
+# Vesper: a local-first LLM serving stack — Rust/Axum API (Candle runtime, Anthropic/OpenAI
+# compatible endpoints, tool calling, agent orchestration, MCP server) plus a Python/PyTorch
+# worker and LoRA training pipeline. Dockerfile, threat_model.md, report_guidelines.md and
+# patch_guidelines.md are kept beside this file, so no path keys are set.
+repo: https://github.com/Christina-Assistant/Vesper#main
+primary_contact: 18017120507@163.com
+disabled: false
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
