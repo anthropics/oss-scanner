@@ -1,0 +1,16 @@
+# MLflow: an open-source platform for the machine learning and GenAI lifecycle (tracking server, model
+# registry, tracing, evaluation, AI gateway and web UI). A Linux Foundation project.
+# Development happens on `master`, which releases are branched from.
+repo: https://github.com/mlflow/mlflow#master
+
+# A core maintainer. The repository's SECURITY.md takes reports through GitHub private vulnerability
+# reporting, which has no email address.
+primary_contact: joshua.wong@databricks.com
+
+homepage: https://mlflow.org
+
+disabled: false
+
+# Both live in the repository, so a pull request that changes how MLflow builds can update them too.
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
