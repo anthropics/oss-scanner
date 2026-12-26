@@ -1,0 +1,5 @@
+repo: https://github.com/ksedgwic/clboss
+primary_contact: ken@bonsai.com
+homepage: https://github.com/ksedgwic/clboss
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
