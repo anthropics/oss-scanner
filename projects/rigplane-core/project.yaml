@@ -1,0 +1,27 @@
+# RigPlane Core: open-source remote control of amateur radio transceivers (Icom, Yaesu, Xiegu).
+# The server keys physical transmitters, so unauthenticated remote control is a safety issue,
+# not only a software bug; see threat_model.md.
+
+# REQUIRED. The ONE git repository to scan, as an https:// URL. Optionally add #branch or #tag to pin one.
+repo: https://github.com/rigplane/rigplane-core
+
+# REQUIRED. Who should we email our reports to, and use as the primary contact for questions.
+primary_contact: morozsm@gmail.com
+
+# Optional. The project's home page.
+homepage: https://rigplane.dev
+
+# Reports only as GitHub Security Advisories, at high severity and above; email is off.
+# One maintainer triages everything, and advisories are where fixes are tracked.
+output_format:
+  email:
+    min_severity: none
+  github_security_advisory:
+    min_severity: high
+
+# Optional. true pauses reports without removing the enrolment; false (or omitting it) enables your project.
+disabled: false
+
+# The Dockerfile, threat_model.md, report_guidelines.md and patch_guidelines.md are next to
+# this file, so the dockerfile:, threat_model:, report_guidelines: and patch_guidelines:
+# keys are omitted.
