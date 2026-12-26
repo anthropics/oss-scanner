@@ -1,0 +1,12 @@
+repo: https://github.com/Umbrella-IT-Group/metamcp#umbrella
+primary_contact: support@umbrellaitgroup.com
+homepage: https://github.com/Umbrella-IT-Group/metamcp
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
