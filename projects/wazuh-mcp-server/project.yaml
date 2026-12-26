@@ -1,0 +1,18 @@
+repo: https://github.com/alokemajumder/Wazuh-MCP-Server#main
+
+primary_contact: hello@alokemajumder.com
+
+homepage: https://wazuhmcp.netlify.app/
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: medium
+
+disabled: false
+
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
