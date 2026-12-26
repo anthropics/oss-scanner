@@ -1,0 +1,9 @@
+repo: https://github.com/Majikah/majik-key
+primary_contact: business@majikah.solutions
+homepage: https://github.com/Majikah/majik-key
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+disabled: false
