@@ -1,0 +1,18 @@
+# coodie: a Pydantic-based async/sync object-document mapper for ScyllaDB and Apache Cassandra, with a
+# schema migration tool.
+
+repo: https://github.com/scylladb/coodie#master
+
+primary_contact: fruch@scylladb.com
+
+homepage: https://scylladb.github.io/coodie/
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
+
+# The Dockerfile and threat_model.md are next to this file, so dockerfile: and threat_model: are omitted.
