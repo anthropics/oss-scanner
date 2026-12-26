@@ -1,0 +1,7 @@
+repo: https://github.com/uniconproject/unicon
+primary_contact: to.jafar@gmail.com
+homepage: https://unicon.sourceforge.io/
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
