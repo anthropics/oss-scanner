@@ -1,0 +1,9 @@
+repo: https://github.com/CSOAI-ORG/signed-receipts#main
+primary_contact: nicholas@csoai.org
+homepage: https://csoai.org
+output_format:
+  email:
+    min_severity: high
+  github_security_advisory:
+    min_severity: none
+disabled: false
