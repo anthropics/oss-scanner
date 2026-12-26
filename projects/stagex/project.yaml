@@ -1,0 +1,30 @@
+# Enrolment for CGNT-1/stagex in anthropics/oss-scanner.
+# Email addresses in this file are public once merged.
+
+# REQUIRED. The ONE git repository to scan, as an https:// URL.
+# No #branch/#tag pin: scan the repository's default branch.
+repo: https://github.com/CGNT-1/stagex
+
+# REQUIRED. Who reports and build problems are emailed to (one address).
+primary_contact: jzlabis@gmail.com
+
+# Optional. The project's home page.
+homepage: https://github.com/CGNT-1/stagex
+
+# Optional. Lowest severity each channel receives (these are the defaults:
+# email reports on, GitHub security advisories off). Turning the GitHub
+# channel on first requires enabling private vulnerability reporting on
+# CGNT-1/stagex and adding the oss-scanner account as a trusted reporter.
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+# Optional. false enables the project; true would pause reports.
+disabled: false
+
+# No dockerfile: key -- the Dockerfile sits next to this file as
+# projects/stagex/Dockerfile, which is one of the two allowed locations
+# (exactly one place only). Likewise no threat_model / report_guidelines /
+# patch_guidelines keys and no such files beside this one: all optional.
