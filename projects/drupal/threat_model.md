@@ -32,7 +32,7 @@ Contributed modules and themes are out of scope.
   filters", "administer software updates") and uid 1 are trusted. Per the Drupal security advisory policy, a
   vulnerability that needs one of these permissions is **not** a security issue. Do not report it unless it lets
   the attacker do something that permission does not already grant. Check the `.permissions.yml` file (or
-  `drush php:eval` on `user.permissions`) before treating a permission as restricted. Many "administer …"
+  `dr php:eval` on `user.permissions`) before treating a permission as restricted. Many "administer …"
   permissions are **not** restricted, for example "administer modules", "administer blocks", "administer menu",
   "administer taxonomy", "administer comments" and "administer url aliases" (the `content_editor` role has this
   one). Issues reachable with those are in scope and scored as A:Admin.
@@ -81,11 +81,12 @@ Lower priority or out of scope:
   - `admin` / `admin`: uid 1, fully trusted
   - `editor` / `editor`: the `content_editor` role, useful for testing access bypass and XSS
   - anonymous: no login
-- `drush` is on the `PATH` and runs as `www-data`, the Apache user, so files it writes stay writable by the site.
-  `drush uli --name=editor` prints a working login link. Use `drush php:eval` to set up content, `drush pm:install`
-  to enable more core modules (`jsonapi`, `rest`, `media`, `content_moderation`, and so on), and
-  `drush role:perm:add` to give a role exactly the permissions a scenario needs.
-- The database is `mysql://drupal:drupal@127.0.0.1/drupal`. `drush sql:cli` opens a client.
+- `dr`, Drupal core's command-line tool with Drush 15's commands added, is on the `PATH` and runs as `www-data`, the
+  Apache user, so files it writes stay writable by the site. (`drush` is a second name for it; Drush 15 has no
+  `drush` program of its own.) `dr uli --name=editor` prints a working login link. Use `dr php:eval` to set up
+  content, `dr pm:install` to enable more core modules (`jsonapi`, `rest`, `media`, `content_moderation`, and so
+  on), and `dr role:perm:add` to give a role exactly the permissions a scenario needs.
+- The database is `mysql://drupal:drupal@127.0.0.1/drupal`. `dr sql:cli` opens a client.
 - PHP errors go to Apache's error log on stderr, not into responses, as on a production site.
 - `drupal-phpunit <path>` runs PHPUnit from `/opt/drupal/web` as `www-data`, with `SIMPLETEST_DB` (MariaDB,
   database `drupal_test`) and `SIMPLETEST_BASE_URL` (the Apache site) already set. Unit, kernel and functional tests
@@ -127,7 +128,7 @@ Rules of thumb:
 ## How reports and patches should look
 
 - Name the core version, the risk string and score, the affected file and function, the least
-  privileged role that can trigger it, and a self-contained reproducer: drush commands plus `curl`, or a
+  privileged role that can trigger it, and a self-contained reproducer: `dr` commands plus `curl`, or a
   PHPUnit kernel or functional test.
 - Write patches as `git diff` against `/src`. Follow Drupal coding standards, use core APIs
   (`Html::escape()`, `Xss::filter()`, `UrlHelper::stripDangerousProtocols()`, `AccessResult`, placeholders
