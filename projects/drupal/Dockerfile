@@ -4,7 +4,7 @@
 # /opt/drupal    a Drupal site built the way drupal.org documents it
 #                (https://www.drupal.org/docs/develop/using-composer/starting-a-site-using-drupal-composer-project-templates):
 #                `composer create-project drupal/recommended-project`, `composer require drush/drush`, then
-#                `drush site:install`.
+#                a command-line install (`drupal-site-install`, below).
 #
 # The site is served by Apache with mod_rewrite and AllowOverride All, so Drupal's .htaccess protections apply as they
 # do in production. The database is MariaDB, as on most production Drupal sites. Start both with `drupal-start`; the
@@ -67,7 +67,11 @@ RUN composer create-project --no-install --no-progress --stability=dev drupal/re
 WORKDIR /opt/drupal
 RUN composer config preferred-install.drupal/core source \
     && composer install --no-progress
-RUN composer require --no-progress drush/drush
+
+# Drush 15 has no `drush` program any more. Its commands are added to `dr`, Drupal core's own command-line tool
+# (vendor/bin/dr); vendor/bin/drush only prints a pointer to `dr` and exits 1. Pin the major version, so that the
+# next one cannot change the tooling under this file.
+RUN composer require --no-progress drush/drush:^15
 
 # Test tooling (PHPUnit and friends), so core's unit, kernel and functional tests run offline.
 RUN composer require --dev --no-progress -W drupal/core-dev:dev-main
@@ -77,33 +81,67 @@ RUN composer require --dev --no-progress -W drupal/core-dev:dev-main
 #   admin / admin       uid 1
 #   editor / editor     role content_editor
 #   (anonymous)         no login
-ENV DRUSH_OPTIONS_URI=http://127.0.0.1 \
+ENV DRUPAL_URI=http://127.0.0.1 \
     SIMPLETEST_DB=mysql://drupal:drupal@127.0.0.1/drupal_test \
     SIMPLETEST_BASE_URL=http://127.0.0.1 \
     BROWSERTEST_OUTPUT_DIRECTORY=/tmp
+
+# Drush 15 dropped `site:install`, and core's `dr install` always installs on SQLite. drupal-site-install calls the
+# installer function that `dr install` calls (see \Drupal\Core\Command\InstallCommand::install()), with the MySQL
+# driver and the values `drush site:install` used to pass.
+RUN printf '%s\n' '#!/usr/bin/env php' '<?php' \
+      'ini_set("memory_limit", "-1");' \
+      'chdir("/opt/drupal/web");' \
+      '$class_loader = require "autoload.php";' \
+      'copy("sites/default/default.settings.php", "sites/default/settings.php") || exit(1);' \
+      'require_once "core/includes/install.core.inc";' \
+      '$driver = "Drupal\\mysql\\Driver\\Database\\mysql";' \
+      'install_drupal($class_loader, [' \
+      '  "interactive" => FALSE,' \
+      '  "site_path" => "sites/default",' \
+      '  "parameters" => ["profile" => "standard", "langcode" => "en"],' \
+      '  "forms" => [' \
+      '    "install_settings_form" => [' \
+      '      "driver" => $driver,' \
+      '      $driver => ["database" => "drupal", "username" => "drupal", "password" => "drupal",' \
+      '        "host" => "127.0.0.1", "port" => "3306", "prefix" => ""],' \
+      '    ],' \
+      '    "install_configure_form" => [' \
+      '      "site_name" => "OSS Scanner Drupal",' \
+      '      "site_mail" => "admin@example.com",' \
+      '      "account" => ["name" => "admin", "mail" => "admin@example.com",' \
+      '        "pass" => ["pass1" => "admin", "pass2" => "admin"]],' \
+      '      "enable_update_status_module" => TRUE,' \
+      '      "enable_update_status_emails" => NULL,' \
+      '    ],' \
+      '  ],' \
+      ']);' \
+      > /usr/local/bin/drupal-site-install \
+    && chmod +x /usr/local/bin/drupal-site-install
+
 RUN drupal-start \
     && mariadb -e "CREATE DATABASE drupal; CREATE DATABASE drupal_test; \
          CREATE USER 'drupal'@'%' IDENTIFIED BY 'drupal'; \
          GRANT ALL ON drupal.* TO 'drupal'@'%'; GRANT ALL ON drupal_test.* TO 'drupal'@'%';" \
     && mkdir -p /opt/drupal/private \
-    && vendor/bin/drush site:install standard -y \
-      --db-url=mysql://drupal:drupal@127.0.0.1/drupal \
-      --site-name="OSS Scanner Drupal" --account-name=admin --account-pass=admin \
+    && drupal-site-install \
     && chmod u+w web/sites/default web/sites/default/settings.php \
     && echo "\$settings['file_private_path'] = '/opt/drupal/private';" >> web/sites/default/settings.php \
-    && vendor/bin/drush user:create editor --password=editor --mail=editor@example.com \
-    && vendor/bin/drush user:role:add content_editor editor \
-    && vendor/bin/drush cache:rebuild \
-    && vendor/bin/drush status \
+    && vendor/bin/dr user:create editor --password=editor --mail=editor@example.com \
+    && vendor/bin/dr user:role:add content_editor editor \
+    && vendor/bin/dr cache:rebuild \
+    && vendor/bin/dr status \
     && chown -R www-data:www-data /opt/drupal \
     && drupal-stop
 
-# drush and phpunit run as www-data, the user Apache runs as, so the site's files and database stay writable by both.
-RUN printf '#!/bin/sh\nexec setpriv --reuid=www-data --regid=www-data --init-groups env HOME=/tmp /opt/drupal/vendor/bin/drush "$@"\n' \
-      > /usr/local/bin/drush \
+# dr and phpunit run as www-data, the user Apache runs as, so the site's files and database stay writable by both.
+# `drush` stays as a second name for the dr wrapper, for instructions and reproducers that still say drush.
+RUN printf '#!/bin/sh\nexec setpriv --reuid=www-data --regid=www-data --init-groups env HOME=/tmp /opt/drupal/vendor/bin/dr "$@"\n' \
+      > /usr/local/bin/dr \
+    && ln -s dr /usr/local/bin/drush \
     && printf '#!/bin/sh\ncd /opt/drupal/web && exec setpriv --reuid=www-data --regid=www-data --init-groups env HOME=/tmp /opt/drupal/vendor/bin/phpunit -c core "$@"\n' \
       > /usr/local/bin/drupal-phpunit \
-    && chmod +x /usr/local/bin/drush /usr/local/bin/drupal-phpunit
+    && chmod +x /usr/local/bin/dr /usr/local/bin/drupal-phpunit
 
 # Smoke-test the site and the test setup, without letting a failing test abort the build.
 RUN drupal-start \
