@@ -1,0 +1,10 @@
+# ZeroID: an OAuth 2.1 authorization server and identity service for AI agents and workloads (Go, Postgres).
+# The Dockerfile and threat_model.md sit next to this file, so neither key is set.
+repo: https://github.com/highflame-ai/zeroid#main
+primary_contact: support@highflame.com
+homepage: https://github.com/highflame-ai/zeroid
+output_format:
+  email:
+    min_severity: none
+  github_security_advisory:
+    min_severity: low
