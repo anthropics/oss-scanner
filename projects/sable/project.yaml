@@ -8,3 +8,11 @@ dockerfile: .oss-scanner/Dockerfile
 threat_model: .oss-scanner/threat_model.md
 report_guidelines: .oss-scanner/report_guidelines.md
 patch_guidelines: .oss-scanner/patch_guidelines.md
+# GitHub private vulnerability reporting is enabled on the repository and oss-scanner is
+# added as a trusted reporter (confirmed on the enrolment PR). Reports go to both email
+# and GitHub Security Advisories.
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: low
