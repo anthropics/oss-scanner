@@ -1,3 +1,6 @@
 repo: https://github.com/prebid/prebid-universal-creative
 primary_contact: pmccann@prebid.org
 homepage: https://prebid.org/
+output_format:
+  github_security_advisory:          # GitHub private vulnerability reporting
+    min_severity: low
