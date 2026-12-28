@@ -1,0 +1,5 @@
+# OSS Scanner enrolment for ÁGORA. Schema: templates/project.yaml.
+repo: https://github.com/felicabrera/agora#main
+primary_contact: me@felieppe.com
+homepage: https://github.com/felicabrera/agora
+disabled: false
