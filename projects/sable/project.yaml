@@ -1,0 +1,10 @@
+# sable: post-quantum hybrid file-encryption CLI with built-in sender signatures.
+# The Dockerfile, threat model and report/patch guidelines live in the project
+# repository under .oss-scanner/ and are referenced by the paths below.
+repo: https://github.com/Edipcm-hash/sable#main
+primary_contact: edipcam0@icloud.com
+homepage: https://github.com/Edipcm-hash/sable
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
