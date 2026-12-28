@@ -12,6 +12,15 @@ Untrusted input enters through:
   Some ioctls are reachable by unprivileged users, and many more by users granted
   delegated permissions with `zfs allow`. nvlist decoding of ioctl arguments
   (`module/nvpair`) and channel programs (`zfs program`, `module/lua`) belong here.
+- **Delegated administration**: users granted permissions with `zfs allow`, datasets
+  delegated to a FreeBSD jail (`zfs jail`, `jailed=on`), and datasets attached to a
+  Linux user namespace (`zfs zone`, `zoned=on`) are untrusted. Anything they can pass
+  in is attacker input: property values (including user properties), dataset and
+  snapshot names, `zfs create`/`clone`/`rename`/`promote`/`rollback`/`destroy`,
+  `snapshot`/`hold`/`bookmark`, `send` and `receive` (their streams are untrusted),
+  `mount`/`share`, `load-key`/`change-key`, `userquota`/`groupquota`/`projectquota`,
+  `diff`, and further `zfs allow` grants. Escaping the delegated subtree or the
+  granted permission set is in scope.
 - **File system operations by local users** on mounted datasets: VFS/vnode ops,
   ZPL (`zfs_vnops*`, `zfs_znode*`, `zfs_dir*`), xattrs, ACLs (POSIX ACLs on Linux,
   NFSv4 ACLs on FreeBSD), snapshots in `.zfs/`, zvols, and `zfs_ioc` paths reached
@@ -52,7 +61,9 @@ Untrusted input enters through:
   an unprivileged local user, or from a container/jail; bypass of native encryption
   confidentiality or integrity.
 - **High**: memory corruption from a crafted send stream on `zfs receive` or from a
-  crafted pool on import; delegated-permission (`zfs allow`) bypass; reading or
+  crafted pool on import; delegated-permission (`zfs allow`) bypass, or a delegated, jailed or zoned user
+  acting outside their dataset subtree or granted permissions; memory corruption
+  reachable through any delegated operation; reading or
   writing data across dataset, snapshot, or permission boundaries; kernel info leaks
   to unprivileged users.
 - **Medium**: kernel panic or hang triggerable by an unprivileged user; denial of
