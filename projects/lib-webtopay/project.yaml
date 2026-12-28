@@ -1,0 +1,9 @@
+repo: https://github.com/paysera/lib-webtopay#master
+primary_contact: security@paysera.com
+homepage: https://developers.paysera.com/
+output_format:
+  email:
+    min_severity: none
+  github_security_advisory:
+    min_severity: low
+disabled: false
