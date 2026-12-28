@@ -1,0 +1,28 @@
+# Master Console: enrolment for Anthropic's OSS Scanner (https://github.com/anthropics/oss-scanner).
+#
+# The pull request there adds one file, projects/master-console/project.yaml, a copy of this one.
+# The Dockerfile and the threat model stay here, in Master Console's own repository, at the two
+# paths named at the end, so the build can be updated without a second pull request there. Open the
+# pull request only once the release that carries those two files is public: the scanner builds
+# from the public repository.
+
+repo: https://github.com/cygaco/master-console#main
+
+# Reports and build problems go here. This address is public.
+primary_contact: hello@vladz.ai
+
+homepage: https://www.vladz.ai/portfolio/master-console
+
+# E-mail works with no further setup. To also get reports as private GitHub advisories, first add the
+# `oss-scanner` account as a trusted reporter in the repository's private vulnerability reporting
+# settings, then set github_security_advisory to low.
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
+
+dockerfile: oss-scanner/Dockerfile
+threat_model: oss-scanner/threat_model.md
