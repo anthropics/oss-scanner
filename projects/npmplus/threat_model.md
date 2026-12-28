@@ -10,7 +10,7 @@ Untrusted input enters through:
 - responses from upstream servers, ACME servers and OIDC providers
 
 ## Trust boundaries
-- Admin users (`npmplus_is_admin`) are fully trusted. They can set raw nginx configuration (`advanced_config`, `npmplus_location_config`, `npmplus_advanced_config`) and regex domains, which is equivalent to code execution in the container.
+- Admin users (`npmplus_is_admin`) are nearly fully trusted. They can set raw nginx configuration (`advanced_config`, `npmplus_location_config`, `npmplus_advanced_config`) and regex domains.
 - Non-admin users are not trusted. They must only see and change what their permissions (`visibility`, `<type>:view`, `<type>:manage`) allow. Any way for a non-admin user to get text into the nginx config outside of what `assertNginxValue` and `nginxQuote` in `backend/lib/utils.js` allow, to run commands, to read or write files, or to reach other users' data is in scope.
 - Clients of the proxied hosts are not trusted at all.
 
@@ -24,7 +24,7 @@ Untrusted input enters through:
 
 ## How you rate severity
 - Critical: unauthenticated code execution, or an unauthenticated login bypass.
-- High: code execution, nginx config injection, file read or write, or privilege escalation by a logged-in non-admin user; a bypass of an access list, basic auth or mTLS on a proxied host.
+- High: code execution (excluding admins via custom/advanced nginx config), nginx config injection, file read or write, or privilege escalation by a logged-in non-admin user; a bypass of an access list, basic auth or mTLS on a proxied host.
 - Medium: access to other users' data within the permission model, stored XSS, CSRF, a DoS that a single unauthenticated request can cause.
 - Low: missing hardening, information leaks without direct impact.
 
