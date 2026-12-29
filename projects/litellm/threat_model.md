@@ -34,13 +34,13 @@ These matter most.
 - pass-through endpoints (`pass_through_endpoints/`), guardrails (`guardrails/`, including custom code guardrails), prompts (`/prompts/*`) and anything else that fetches a URL, reads a file, renders a template or runs code
 - budget, rate limit and model access enforcement in `litellm/proxy/hooks/` and `auth/budget_throttle.py`
 - data isolation for spend logs, request logs and analytics (`spend_tracking/`, `analytics_endpoints/`, `management_endpoints/usage_endpoints/`)
-- the Admin UI in `ui/litellm-dashboard/`, which holds a session token and renders model output and user-supplied names
+- the Admin UI in `litellm/ui/litellm-dashboard/`, which holds a session token and renders model output and user-supplied names
 - the supply chain in `.github/workflows/`, `.circleci/`, `Dockerfile` and `docker/`, which build and publish the PyPI package and the GHCR and Docker Hub images
 
 These matter less but are still in scope.
 
 - `litellm/llms/` (per-provider request and response translation), except where it builds a URL, a header or a file path from request input, which matters most
-- `litellm-rust/`, a Rust core that runs provider calls for the Python package through `litellm.rust_bridge` when `LITELLM_RUST=true` or the rollout selects it
+- `litellm/rust/`, a Rust core that runs provider calls for the Python package through `litellm.rust_bridge` when `LITELLM_RUST=true` or the rollout selects it
 - `enterprise/`, which ships in the same images under a separate license
 - logging and observability callbacks in `litellm/integrations/`, except where they leak secrets
 
@@ -61,8 +61,8 @@ The repository is at `/src`. LiteLLM and every extra and dependency group are in
   ```
 
 - For Python tests, `tests/unit/` mirrors `litellm/`, so the tests for `litellm/proxy/auth/user_api_key_auth.py` are under `tests/unit/proxy/auth/`. Run `pytest tests/unit/proxy/auth -n 4`. The unit tests block outbound sockets
-- For Rust tests, run `cd litellm-rust && cargo test -p <crate>`. Every crate is fetched, so cargo works offline
-- For Admin UI tests, run `cd ui/litellm-dashboard && npx vitest run <file>`
+- For Rust tests, run `cd litellm/rust && cargo test -p <crate>`. Every crate is fetched, so cargo works offline
+- For Admin UI tests, run `cd litellm/ui/litellm-dashboard && npx vitest run <file>`
 
 ## How you rate severity
 
