@@ -13,4 +13,5 @@ RUN pip install --upgrade pip \
     && pip install -e '.[uv]' --group test \
     && pip wheel --no-deps --wheel-dir /opt/wheels .
 
-RUN python -m pytest tests -q -n auto
+# Some tests expect a read-only directory to refuse writes, which root's CAP_DAC_OVERRIDE would bypass.
+RUN setpriv --bounding-set=-dac_override --inh-caps=-dac_override python -m pytest tests -q -n auto
