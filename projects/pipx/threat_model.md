@@ -53,8 +53,8 @@ avoid following an attacker-controlled path across a user boundary.
 ## How to exercise the image
 
 The repository is at `/src`, installed in `/opt/venv` with the uv extra and test group. Run
-`python -m pytest tests -n auto`. The suite uses temporary pipx homes, local package fixtures and a local package
-server.
+`setpriv --bounding-set=-dac_override --inh-caps=-dac_override python -m pytest tests -n auto`. The suite uses
+temporary pipx homes, local package fixtures and a local package server.
 
 Build a small wheel with crafted entry points and data files, then set every `PIPX_*` directory to a temporary tree.
 Place sentinels and symlinks around the managed roots and record changes after install, expose, upgrade, manifest and
