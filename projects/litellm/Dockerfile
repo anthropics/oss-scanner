@@ -44,14 +44,19 @@ WORKDIR /src
 
 # The toolchain and components that rust-toolchain.toml pins, and every crate the Rust workspace locks,
 # so `cargo build` and `cargo test` work offline.
-RUN rustup toolchain install \
+RUN cd litellm/rust \
+    && rustup toolchain install \
     && rustup component list --installed \
     && cargo --version \
-    && cargo fetch --locked --manifest-path litellm-rust/Cargo.toml
+    && cargo fetch --locked
 
 # The full test environment, installed the way `make install-test-deps` does it: every extra and every
 # dependency group from uv.lock into /src/.venv. LiteLLM itself is installed in editable mode, which
-# builds the Rust extension (litellm.rust_bridge._native) with the dev profile, so it has debug info.
+# builds the Rust extension (litellm_runtime._rust) with the dev profile, so it has debug info.
+# That build runs outside litellm/rust and misses its .cargo/config.toml, so set what the Makefile exports.
+ENV CARGO_NET_RETRY=5 \
+    CARGO_HTTP_MULTIPLEXING=false \
+    SQLX_OFFLINE=true
 RUN uv sync --frozen --all-extras --all-groups
 
 ENV VIRTUAL_ENV=/src/.venv \
@@ -61,9 +66,13 @@ ENV VIRTUAL_ENV=/src/.venv \
 # /root/.cache, which `prisma migrate` needs when the proxy boots offline.
 RUN prisma generate --schema litellm/proxy/schema.prisma
 
-# The dashboard's npm packages, for its Vitest suite. The proxy serves the committed build in
-# litellm/proxy/_experimental/out, so the dashboard is not rebuilt here.
-RUN cd ui/litellm-dashboard && npm ci
+# The dashboard's npm packages, for its Vitest suite.
+RUN cd litellm/ui/litellm-dashboard && npm ci
+
+# The dashboard's static build, which the proxy serves from litellm/proxy/_experimental/out. The proxy
+# runs without it, so a failure here must not abort the build.
+RUN (cd litellm/ui/litellm-dashboard && npm run build && cp -r out /src/litellm/proxy/_experimental/) \
+    || echo "WARNING: the dashboard did not build, so the proxy will not serve /ui"
 
 # A local database, user and password for the proxy, and a config whose model answers with a mock
 # response, so the proxy runs with no provider and no network.
