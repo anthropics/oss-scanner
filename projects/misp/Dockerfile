@@ -15,7 +15,7 @@ RUN printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d \
       php8.3-zip php8.3-intl php8.3-bcmath php8.3-gd php8.3-redis \
       php8.3-gnupg php8.3-apcu composer \
       python3 python3-dev python3-venv build-essential libfuzzy-dev libmagic1 \
-      ca-certificates curl git gnupg unzip sudo \
+      ca-certificates curl git gnupg zip unzip sudo \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --exclude=.oss-scanner/Dockerfile . /src
