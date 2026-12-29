@@ -1,0 +1,21 @@
+# prompt2gerber: CLI-first Python toolchain and AI-agent scaffolder turning prompts into KiCad PCB Gerbers.
+
+repo: https://github.com/nitrogene/prompt2gerber#master
+
+# Primary maintainer; also listed in SECURITY.md alongside GitHub Security Advisories.
+primary_contact: jean.pierre.gervasoni@gmail.com
+
+homepage: https://github.com/nitrogene/prompt2gerber
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: medium
+
+disabled: false
+
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
