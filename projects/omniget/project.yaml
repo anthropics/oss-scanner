@@ -1,3 +1,8 @@
 repo: https://github.com/tonhowtf/omniget#main
 primary_contact: security@getomniget.com
 homepage: https://getomniget.com
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: low
