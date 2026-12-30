@@ -1,0 +1,5 @@
+repo: https://github.com/signalapp/ringrtc#main
+primary_contact: oss-scanner+ringrtc@signal.org
+homepage: https://signal.org
+disabled: false
+dockerfile: docker/Dockerfile
