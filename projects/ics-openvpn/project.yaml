@@ -1,0 +1,32 @@
+# OSS scanner enrolment for OpenVPN for Android (ics-openvpn).
+# This file belongs in a PR against https://github.com/anthropics/oss-scanner
+# as projects/ics-openvpn/project.yaml; it is not read from this repository.
+
+# The one git repository to scan, pinned to the master branch.
+repo: https://github.com/schwabe/ics-openvpn#master
+
+primary_contact: security@openvpn.net
+auto_ccs:
+  - arne-oss-scanner@rfc2549.org 
+
+homepage: https://github.com/schwabe/ics-openvpn
+
+# Lowest severity each channel receives: low, medium, high, critical, or none (off).
+# To get GitHub Security Advisories, enable private vulnerability reporting, add
+# `oss-scanner` as a trusted reporter, and raise github_security_advisory from none.
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
+
+dockerfile: .oss-scanner/Dockerfile
+
+# Strongly recommended: path in the ics-openvpn repository of the threat model.
+threat_model: .oss-scanner/threat_model.md
+
+# Optional, strongly recommended: uncomment once the files exist in the ics-openvpn repository.
+# report_guidelines: .oss-scanner/report_guidelines.md
+# patch_guidelines: .oss-scanner/patch_guidelines.md
