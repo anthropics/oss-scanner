@@ -1,0 +1,59 @@
+# Threat model: Apache Druid
+
+Druid's own trust model is documented in `docs/operations/security-overview.md` ("Druid security trust model")
+and `docs/operations/security-user-auth.md`. Read those first; this file summarizes them for the scanner.
+
+## What this project does and where untrusted input enters
+- Druid is a distributed real-time analytics database. Processes: Broker and Router (query entry points),
+  Coordinator and Overlord (control plane), Historical, Indexer/MiddleManager/Peon (data serving and ingestion).
+- The attacker we care about is a **network client of the HTTP APIs** who is either unauthenticated, or
+  authenticated with **only `DATASOURCE READ` permissions** on some datasources. Their inputs:
+  - SQL (`/druid/v2/sql`, Avatica JDBC at `/druid/v2/sql/avatica/`) and native JSON queries (`/druid/v2`).
+  - HTTP headers, cookies and credentials processed by authenticators (basic, Kerberos, pac4j/OIDC, JWT).
+  - The web console (`web-console/`, served by the Router), e.g. XSS that runs in an admin's browser.
+- Data being ingested (Kafka/Kinesis records, files in Avro, Parquet, ORC, Protobuf, JSON, CSV) is untrusted
+  content, but the ingestion *spec* that points at it is written by a trusted user (see below).
+
+## Trust boundaries (from the documented model)
+- Users with `DATASOURCE WRITE`, `STATE READ/WRITE` or `CONFIG READ/WRITE` are trusted and can act as the
+  Druid process. Submitting an ingestion task or supervisor, choosing input source URLs, or reading local files
+  through them is expected behavior, not a vulnerability.
+- Druid assumes an isolated, protected cluster network. Traffic between Druid processes, and the metadata
+  store, ZooKeeper and deep storage, are trusted. Attacks that require controlling another cluster node or these
+  services are out of scope.
+- JavaScript functionality is disabled by default and documented as unsafe for untrusted users
+  (`docs/development/javascript.md`). Issues that need `druid.javascript.enabled=true` are out of scope.
+- The default `allowAll` authorizer grants everything by design; findings must assume authentication and an
+  authorizer (for example `druid-basic-security`) are configured.
+
+## Components that matter most / least
+- Most: authentication and authorization enforcement (`server/.../server/security/`,
+  `extensions-core/druid-basic-security`, `druid-kerberos`, `druid-pac4j`), datasource and row/column-level
+  access checks on the SQL and native query paths (`sql/`, `server/`, `processing/`), the Router proxy, and
+  anything that lets a read-only user read datasources they lack permission for, see secrets
+  (`SensitiveProperties`, dynamic config providers), or reach files or the network on the server's behalf.
+- Less: ingestion input-format parsers (still in scope for memory/DoS issues triggered by crafted records).
+- Out of scope: `extensions-contrib/` (community-maintained), `benchmarks/`, `embedded-tests/`, `examples/`,
+  `website/`, test code, and distribution/packaging scripts.
+
+## How to exercise it
+- The image has every default module compiled and installed. Run unit tests offline per module, for example
+  `./mvnw -pl server test -Dtest=AuthorizationUtilsTest`. `embedded-tests` need Docker and will not run.
+- SQL planning tests live under `sql/src/test` (`BaseCalciteQueryTest` subclasses) and are a convenient way to
+  run a query end-to-end against in-memory segments, including with authorization (`CalciteTests` auth fixtures).
+
+## How you rate severity
+- Critical: unauthenticated remote code execution, or authentication bypass that yields admin/WRITE access.
+- High: an authenticated read-only user gaining code execution, WRITE/STATE/CONFIG capability, or reading
+  datasources/columns/rows they are not authorized for; disclosure of credentials or secrets to such a user.
+- Medium: SSRF or local file read reachable by a read-only user; stored XSS in the web console; denial of service
+  of a process by a single request from a read-only or unauthenticated user.
+- Low: information leaks of non-sensitive metadata (versions, internal hostnames), reflected issues that require
+  unusual configuration.
+- Anything reachable only by a trusted user as defined above is not a vulnerability.
+
+## Anything to leave alone
+- Resource exhaustion from expensive but legitimate queries (large scans, high-cardinality group-bys) that query
+  limits, timeouts and laning are meant to manage.
+- Known-vulnerable transitive dependencies without a demonstrated reachable path in Druid code; these are tracked
+  through `owasp-dependency-check-suppressions.xml` and dependabot.

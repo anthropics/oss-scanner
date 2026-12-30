@@ -1,0 +1,17 @@
+repo: https://github.com/apache/druid#master
+
+# The address Druid documents for reporting vulnerabilities:
+# https://druid.apache.org/docs/latest/operations/security-overview#reporting-security-issues
+primary_contact: security@apache.org
+
+homepage: https://druid.apache.org
+
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
+
+# Dockerfile and threat_model.md are next to this file, so dockerfile: and threat_model: are omitted.
