@@ -2,7 +2,7 @@
 
 ## What this project does and where untrusted input enters
 Dreamwidth is a journaling and community site (a LiveJournal fork) in Perl, served by Plack/Starman with MySQL and Memcached. Assume every logged-in or anonymous user is an attacker. Untrusted input enters through:
-- Web requests: controllers and routes in cgi-bin/DW/Controller, BML pages under htdocs, templates under views, and app.psgi.
+- Web requests: controllers and routes in cgi-bin/DW/Controller, templates under views, and app.psgi.
 - User HTML and CSS in entries, comments, profiles and journal styles, cleaned by cgi-bin/LJ/CleanHTML.pm, cgi-bin/HTMLCleaner.pm and cgi-bin/DW/CSSCleaner.pm (with the Rust cleaner in src/css-cleaner). doc/CLEANER-POLICY.md says what each surface may allow.
 - User-written S2 journal styles (cgi-bin/LJ/S2*, src/s2), compiled and run on the server.
 - Posting and reading protocols: XML-RPC and flat protocol (cgi-bin/LJ/Protocol.pm), the JSON API (api/, cgi-bin/DW/API), and post-by-email (cgi-bin/DW/EmailPost*, cgi-bin/DW/IncomingEmail.pm).
