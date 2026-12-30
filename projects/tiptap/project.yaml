@@ -1,0 +1,20 @@
+# Tiptap: a headless rich text editor framework built on ProseMirror, with a framework-agnostic core, extensions,
+# and React and Vue bindings. Published to npm as the @tiptap/* packages.
+repo: https://github.com/ueberdosis/tiptap#main
+
+# The security address SECURITY.md gives.
+primary_contact: security@tiptap.dev
+
+homepage: https://tiptap.dev
+
+# Reports go by email only.
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
+
+# The Dockerfile, threat_model.md, report_guidelines.md and patch_guidelines.md are next to this file, so
+# dockerfile:, threat_model:, report_guidelines: and patch_guidelines: are omitted.
