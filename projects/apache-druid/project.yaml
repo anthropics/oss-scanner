@@ -2,7 +2,7 @@ repo: https://github.com/apache/druid#master
 
 # The address Druid documents for reporting vulnerabilities:
 # https://druid.apache.org/docs/latest/operations/security-overview#reporting-security-issues
-primary_contact: security@apache.org
+primary_contact: private@druid.apache.org
 
 homepage: https://druid.apache.org
 
