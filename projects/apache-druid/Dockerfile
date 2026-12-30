@@ -15,26 +15,21 @@ WORKDIR /src
 ENV MAVEN_OPTS="-Xmx3g"
 
 # Compile every default module, including test classes, and install into the image's local repository so later
-# offline builds of a single module resolve their siblings. The web console's npm build and the static checks
-# add nothing to a security analysis; the console's TypeScript source stays readable under web-console/.
-RUN ./mvnw --batch-mode --no-transfer-progress -T1C install \
-      -DskipTests -Dweb.console.skip=true \
-      -Dforbiddenapis.skip=true -Dcheckstyle.skip=true -Dpmd.skip=true -Dspotbugs.skip=true \
-      -Danimal.sniffer.skip=true -Denforcer.skip=true -Dmaven.javadoc.skip=true -Djacoco.skip=true
+# offline builds of a single module resolve their siblings. These are the flags Druid's CI builds with
+# (.github/scripts/compile): the skip-static-checks profile turns off checkstyle, PMD, forbiddenapis, SpotBugs,
+# animal-sniffer, the enforcer, javadoc, CycloneDX and git-commit-id, and web.console.skip skips the console's npm
+# build. The console's TypeScript source stays readable under web-console/.
+RUN ./mvnw --batch-mode --no-transfer-progress -T1C install -DskipTests -P skip-static-checks -Dweb.console.skip=true
 
-# Run a few unit tests while the network is up so Surefire and its providers are cached. A failing test does not
-# abort the build. embedded-tests need Docker/Testcontainers and are not usable in the scan.
-RUN ./mvnw --batch-mode --no-transfer-progress -pl processing,server test \
+# Run a few unit tests while the network is up so Surefire, its providers and the JaCoCo agent are cached. A failing
+# test does not abort the build. embedded-tests need Docker/Testcontainers and are not usable in the scan.
+RUN ./mvnw --batch-mode --no-transfer-progress -pl processing,server test -P skip-static-checks \
       -Dtest='StringUtilsTest,AuthorizationUtilsTest' -Dsurefire.failIfNoSpecifiedTests=false \
-      -Djacoco.skip=true -Dforbiddenapis.skip=true -Dcheckstyle.skip=true -Dpmd.skip=true -Dspotbugs.skip=true \
-      -Danimal.sniffer.skip=true -Denforcer.skip=true \
     || echo "WARNING: the unit tests reported failures"
 
 # The scan has no network. Make every later Maven run offline.
 RUN echo "-o" >> /src/.mvn/maven.config
 
-# Show that a test runs with what the image holds.
-RUN ./mvnw --batch-mode --no-transfer-progress -pl server test -Dtest=AuthorizationUtilsTest \
-      -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true -Dforbiddenapis.skip=true -Dcheckstyle.skip=true \
-      -Dpmd.skip=true -Dspotbugs.skip=true -Danimal.sniffer.skip=true -Denforcer.skip=true \
+# Show that the test command threat_model.md gives runs with what the image holds.
+RUN ./mvnw --batch-mode --no-transfer-progress -pl server test -P skip-static-checks -Dtest=AuthorizationUtilsTest \
     || echo "WARNING: the offline test run reported failures"

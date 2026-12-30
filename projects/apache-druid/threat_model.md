@@ -37,8 +37,11 @@ and `docs/operations/security-user-auth.md`. Read those first; this file summari
   `website/`, test code, and distribution/packaging scripts.
 
 ## How to exercise it
-- The image has every default module compiled and installed. Run unit tests offline per module, for example
-  `./mvnw -pl server test -Dtest=AuthorizationUtilsTest`. `embedded-tests` need Docker and will not run.
+- The image has every default module compiled and installed, and Maven runs offline. Run unit tests per module
+  with Druid's `skip-static-checks` profile, for example
+  `./mvnw -pl server test -P skip-static-checks -Dtest=AuthorizationUtilsTest`. Without that profile Maven also
+  runs checkstyle, PMD, forbiddenapis and animal-sniffer, which the image never ran and which may need downloads.
+  `embedded-tests` need Docker and will not run.
 - SQL planning tests live under `sql/src/test` (`BaseCalciteQueryTest` subclasses) and are a convenient way to
   run a query end-to-end against in-memory segments, including with authorization (`CalciteTests` auth fixtures).
 
