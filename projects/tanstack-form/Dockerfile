@@ -13,6 +13,10 @@ RUN test "$(node -p 'require("./package.json").packageManager.split("+")[0]')" =
     && test "$(cat .node-version)" = "24.8.0"
 # Preserve upstream lifecycle-script allowlists and supply-chain policies.
 RUN pnpm install --frozen-lockfile
+# react-form's tests run in a browser, and with CI=true they look for it at Chrome's path.
+RUN apt-get update && apt-get install -y --no-install-recommends chromium \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /opt/google/chrome && ln -s /usr/bin/chromium /opt/google/chrome/chrome
 # Explicit projects avoid affected-mode no-op builds on a fresh checkout.
 RUN pnpm exec nx run-many --target=build --projects=@tanstack/form-core,@tanstack/react-form,@tanstack/react-form-nextjs,@tanstack/react-form-remix,@tanstack/react-form-start --parallel=2 --skipRemoteCache
 # CI=true keeps Vitest noninteractive. Failure must fail the image build.
