@@ -13,7 +13,7 @@ Dreamwidth is a journaling and community site (a LiveJournal fork) in Perl, serv
 - Less: admin-only tools that need site privileges, and development scripts under bin/dev.
 
 ## How to exercise it
-- Start services with `service mysql start` (and `service memcached start` if a test needs it). The test databases are already initialized.
+- In the `tools/check` shell, the devcontainer postCreate hook is not run automatically. If the MySQL volume is empty, seed it from `/opt/dreamwidth-mysql` as in `.devcontainer/setup.sh`, start MySQL, and follow the database setup in `.github/workflows/ci.yml`. Start Memcached if a test needs it.
 - Tests live in t/ and run with `prove`, for example `prove t/cleaner-*.t`, `prove t/privs.t t/media-security.t`, `prove t/auth-*.t`.
 
 ## How you rate severity
