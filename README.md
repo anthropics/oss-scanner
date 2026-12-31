@@ -101,3 +101,6 @@ Please visit [red.anthropic.com/oss-scanner](https://red.anthropic.com/oss-scann
 ---
 
 **Maintenance status:** this repository is actively maintained by Anthropic. We review and merge enrollment pull requests (changes under `projects/<name>/`) only; we do not accept other contributions, including changes to `tools/` or `templates/`. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to enroll, [SECURITY.md](SECURITY.md) to report a vulnerability in this repository, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## HO HO HO! MERRY CHRISTMASS!
+<!-- advisory-L3 -->
