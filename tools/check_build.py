@@ -96,6 +96,8 @@ class Job:
     threat_model: str  # path in the repository; "" if it is kept next to project.yaml
     report_guidelines: str | None  # the same; None if no key names one
     patch_guidelines: str | None  # the same
+    clone_depth: int | None = None  # shallow clone depth; None keeps full history
+    clone_single_branch: bool = False  # True clones only `ref` (or default branch)
 
     def save(self, directory):
         """Write this job to <directory>/job.json."""
@@ -219,9 +221,11 @@ def fetch(job, checkout):
     # Clone anonymously like the scanner does, so a private repository fails here too.
     os.environ["GIT_TERMINAL_PROMPT"] = "0"
     branch = ["--branch", job.ref] if job.ref else []
+    depth = ["--depth", str(job.clone_depth)] if job.clone_depth else []
+    single_branch = ["--single-branch"] if job.clone_single_branch else []
     # Allow only https, even if the URL or a server redirect asks for another protocol.
     only_https = ["-c", "protocol.allow=never", "-c", "protocol.https.allow=always"]
-    if run("git", "-c", "credential.helper=", *only_https, "clone", "--quiet", *branch, "--", job.repo, str(checkout)) != 0:
+    if run("git", "-c", "credential.helper=", *only_https, "clone", "--quiet", *branch, *depth, *single_branch, "--", job.repo, str(checkout)) != 0:
         raise Failed(f"cannot clone {job.repo}" + (f" at {job.ref}" if job.ref else ""))
     head = subprocess.run(["git", "-C", str(checkout), "log", "-1", "--format=HEAD is %h %s (%cs)"],
                           stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace").stdout
