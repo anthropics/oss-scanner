@@ -1,0 +1,14 @@
+repo: https://github.com/tarantool/tarantool#master
+
+primary_contact: sergeyb@tarantool.org
+
+auto_ccs:
+  - sergos@tarantool.org
+
+homepage: https://www.tarantool.io/en/
+
+output_format:
+  email:
+    min_severity: low
+
+disabled: false
