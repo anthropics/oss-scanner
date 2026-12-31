@@ -14,6 +14,14 @@ ENV CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS} \
     CARGO_PROFILE_DEV_DEBUG=1 \
     CARGO_PROFILE_TEST_DEBUG=1
 RUN rustup show && cargo fetch --locked
+# The CLI builds proa.config.rs with a separate lockfile embedded in the binary.
+# Fetch its pinned crates too, as in scripts/run_proa_cli_acceptance.sh.
+RUN mkdir -p /tmp/proa-config/src \
+    && touch /tmp/proa-config/src/lib.rs \
+    && cp proa_cli/src/config/runner/Cargo.toml.in /tmp/proa-config/Cargo.toml \
+    && cp proa_cli/src/config/runner/Cargo.lock.in /tmp/proa-config/Cargo.lock \
+    && cargo fetch --locked --manifest-path /tmp/proa-config/Cargo.toml \
+    && rm -r /tmp/proa-config
 ENV CARGO_NET_OFFLINE=true
 # Default members are the framework, compiler, libraries and CLI, not linked demos.
 RUN cargo build --locked
