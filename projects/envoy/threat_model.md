@@ -57,6 +57,11 @@ win wherever this file differs from them:
       integrity issues count, not availability.
     - `data_plane_agnostic`: no data plane exposure; only untrusted tenant configuration reaches it.
     - `requires_trusted_downstream_and_upstream` and `unknown`: out of scope for attacks from the data plane.
+- Where `extensions_metadata.yaml`, the docs and the API annotations disagree about how mature a feature is, the most
+  stable claim applies. These are in scope even where an older doc or annotation calls them alpha, experimental or
+  work in progress: HTTP/3 and QUIC, upstream and downstream, including the fallback from HTTP/3 to TCP; io_uring,
+  through `io_uring_options` of the default socket interface; the oghttp2 HTTP/2 codec, through `use_oghttp2_codec`;
+  the DNS filter; and the UDP proxy, including routing through `matcher` or the deprecated `cluster` field.
 - Code in third-party dependencies (BoringSSL, nghttp2, QUICHE, which holds the Balsa HTTP/1 parser, oghttp2 and the
   QUIC and HTTP/3 stack, protobuf, RE2 and others) counts when untrusted traffic or tenant configuration reaches it
   through Envoy. Their sources are not in the image; `/src/MODULE.bazel` names the version of each. Report the
@@ -72,7 +77,9 @@ win wherever this file differs from them:
   non-default `--define` options.
 - Extensions with `status: alpha` or `status: wip` in `extensions_metadata.yaml`, and the whole of `/src/contrib/`.
   These are only supported in trusted deployments and are not covered by the Envoy security team.
-- Configuration fields marked `deprecated = true` in the protos under `/src/api/`.
+- Configuration fields marked `deprecated = true` in the protos under `/src/api/`, except the UDP proxy's `cluster`.
+- Behavior that needs `allow_metadata` set on HTTP/2 or HTTP/3, which the API marks as not implemented and not for use.
+  How Envoy handles METADATA frames while `allow_metadata` is unset is in scope.
 - Behavior that needs a runtime guard which defaults to false (`FALSE_RUNTIME_GUARD` in
   `/src/source/common/runtime/runtime_features.cc`). A code path that the guard enables but a regular configuration
   field also enables is in scope through that field: for example the oghttp2 HTTP/2 codec, through `use_oghttp2_codec`.
