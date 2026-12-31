@@ -2,3 +2,8 @@
 repo: https://github.com/ruffle-rs/ruffle
 primary_contact: security@ruffle.rs
 homepage: https://ruffle.rs
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: low
