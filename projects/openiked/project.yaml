@@ -1,0 +1,6 @@
+repo: https://github.com/openiked/openiked-portable
+primary_contact: linder@cip.ifi.lmu.de
+auto_ccs:
+  - tobhe@openbsd.org
+  - mfriedl@gmail.com
+homepage: https://openiked.org
