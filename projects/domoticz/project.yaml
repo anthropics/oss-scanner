@@ -1,0 +1,6 @@
+# Domoticz - multi-platform home automation system (C++ backend, AngularJS frontend).
+repo: https://github.com/domoticz/domoticz#development
+primary_contact: security@domoticz.com
+homepage: https://www.domoticz.com
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
