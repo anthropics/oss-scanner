@@ -1,0 +1,14 @@
+repo: https://github.com/sporkmonger/addressable#main
+primary_contact: bob@sporkmonger.com
+homepage: https://github.com/sporkmonger/addressable
+# SECURITY.md asks for reports through private vulnerability reporting.
+output_format:
+  email:
+    min_severity: none
+  github_security_advisory:
+    min_severity: low
+disabled: false
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
