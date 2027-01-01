@@ -1,0 +1,9 @@
+repo: https://github.com/open-telemetry/opentelemetry-go-compile-contrib#main
+primary_contact: security@opentelemetry.io
+homepage: https://opentelemetry.io/
+disabled: false
+output_format:
+  email:
+    min_severity: none
+  github_security_advisory:
+    min_severity: low
