@@ -1,0 +1,19 @@
+# FAAC: the Freeware Advanced Audio Coder — an LGPL-licensed, dependency-free
+# AAC encoder/decoder suite with a resampler (FAAR) and an MP4 muxer/demuxer
+# (FAAM), plus the faac/faad/faar/faam command-line tools.
+repo: https://github.com/FreewareAdvancedAudio/faac#master
+
+primary_contact: nschimme@gmail.com
+
+homepage: https://freewareadvancedaudio.github.io
+
+disabled: false
+
+# Reports go through GitHub private vulnerability reporting (already enabled on
+# the repository). Email reports are turned off per the owner's preference; the
+# primary_contact above still receives build-failure and question mail.
+output_format:
+  email:
+    min_severity: none
+  github_security_advisory: # GitHub private vulnerability reporting
+    min_severity: low
