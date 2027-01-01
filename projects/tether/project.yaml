@@ -1,0 +1,30 @@
+# Anthropic OSS Scanner enrollment payload.
+# Copy this file to anthropics/oss-scanner/projects/tether/project.yaml after
+# the Tether preparation PR has been merged and the Docker build preflight passes.
+
+# REQUIRED: the single upstream repository and branch to scan.
+repo: https://github.com/tirthsaraiya29/Tether#main
+
+# REQUIRED: scanner reports and build failures are sent here.
+# This address is public in the OSS Scanner enrollment repository.
+primary_contact: tirthsaraiya29@gmail.com
+
+# Public project homepage.
+homepage: https://tether-control.vercel.app
+
+# Enable scanning after acceptance.
+disabled: false
+
+# Build and security guidance are maintained in the scanned repository.
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
+
+# Email findings from low severity upward; GitHub advisory delivery is disabled
+# until private vulnerability reporting is deliberately configured.
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
