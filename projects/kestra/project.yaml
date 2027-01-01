@@ -1,0 +1,17 @@
+# Kestra: open-source orchestration platform (flows defined in YAML, executed by workers).
+repo: https://github.com/kestra-io/kestra#develop
+primary_contact: security@kestra.io
+homepage: https://kestra.io
+disabled: false
+
+# Reports go to GitHub private vulnerability reporting (kestra-io/kestra), not email. primary_contact still gets build problems.
+output_format:
+  email:
+    min_severity: none
+  github_security_advisory:
+    min_severity: low
+
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+report_guidelines: .oss-scanner/report_guidelines.md
+patch_guidelines: .oss-scanner/patch_guidelines.md
