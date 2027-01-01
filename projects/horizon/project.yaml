@@ -1,0 +1,9 @@
+repo: https://github.com/horizon-rust/horizon#main
+primary_contact: contact@playhorizon.dev
+homepage: https://playhorizon.dev
+disabled: false
+output_format:
+  email:
+    min_severity: none
+  github_security_advisory:
+    min_severity: low
