@@ -1,0 +1,9 @@
+repo: https://github.com/miniflux/v2#main
+primary_contact: oss-scanner@miniflux.net
+homepage: https://miniflux.app
+# The project's SECURITY.md accepts reports through GitHub Security Advisories only.
+output_format:
+  email:
+    min_severity: none
+  github_security_advisory:
+    min_severity: medium
