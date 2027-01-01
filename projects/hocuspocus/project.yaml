@@ -1,0 +1,20 @@
+# Hocuspocus: a WebSocket collaboration backend for Yjs documents, with persistence, scaling and webhook
+# extensions and a client provider. Published to npm as the @hocuspocus/* packages.
+repo: https://github.com/ueberdosis/hocuspocus#main
+
+# The security address SECURITY.md gives.
+primary_contact: security@tiptap.dev
+
+homepage: https://tiptap.dev/docs/hocuspocus/introduction
+
+# Reports go by email only.
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+disabled: false
+
+# The Dockerfile, threat_model.md, report_guidelines.md and patch_guidelines.md are next to this file, so
+# dockerfile:, threat_model:, report_guidelines: and patch_guidelines: are omitted.
