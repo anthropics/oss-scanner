@@ -10,7 +10,7 @@ Prioritize vulnerabilities exploitable without pre-existing attacker access to t
 - Unsafe parsing or persistence of domains, environment variables, fragment names, paths, URLs, and other configuration values.
 - Nginx routing, TLS termination, port exposure, authentication boundaries, and accidental publication of internal services.
 - Generation, permissions, use, logging, backup, migration, and restoration of secrets and wallet or Lightning state.
-- Archive traversal, symlink handling, unsafe overwrite, partial-failure behavior, and confidentiality or integrity failures in backup and restore.
+- Confidentiality, integrity, and failure handling when creating backups or restoring trusted archives.
 - Update and supply-chain behavior, including source provenance, image references, tags, downloaded scripts, and preservation of secure configuration.
 - Privilege boundaries between containers and the host, including mounted sockets, files, SSH credentials, and Docker volumes.
 
@@ -24,7 +24,9 @@ The deployment host is trusted. Defending against an attacker who already has ac
 
 The host administrator and users authorized to control the Docker daemon are trusted for those intended powers. Their ability to edit scripts, set arbitrary process environment, choose configuration or fragments, or replace images is not a vulnerability.
 
-Treat Internet traffic, domain and HTTP data, remotely retrieved content, backup archives, imported configuration, plugin or fragment inputs from outside the trusted base repository, and values crossing from BTCPay's web application or another container into host tooling as potentially adversarial when an attacker can supply them without existing host access. For example, an operator restoring an externally supplied backup can be an in-scope input path; an attacker first planting a malicious archive or symlink on the host is not. Configuration entered directly by an administrator can still expose other users or secrets if ordinary documented values are rendered unsafely.
+Backup archives are trusted. Operators are responsible for preserving their integrity through storage and transfer and restoring only backups from trusted sources. Findings that require an operator to restore an attacker-supplied or tampered archive are out of scope. A security failure involving an intact backup created by the supported tooling remains in scope, including when untrusted application data is captured during normal backup.
+
+Treat Internet traffic, domain and HTTP data, remotely retrieved content, imported configuration, plugin or fragment inputs from outside the trusted base repository, and values crossing from BTCPay's web application or another container into host tooling as potentially adversarial when an attacker can supply them without existing host access. Configuration entered directly by an administrator can still expose other users or secrets if ordinary documented values are rendered unsafely.
 
 Containers, the Docker daemon, the host filesystem, reverse proxy, BTCPay Server, databases, Bitcoin nodes, and Lightning nodes are distinct trust boundaries. Remote attacks that gain host access, including through a remotely compromised service container, remain in scope; the host-access exclusion must not be used to dismiss the resulting host compromise. A finding should identify which actor can supply the malicious value, how they do so without pre-existing host access, and what additional privilege, data, host access, or service exposure results.
 
@@ -36,7 +38,7 @@ The full installation test and tests that invoke real Docker Compose services re
 
 ## Findings, severity, and patches
 
-Prioritize remotely reachable host command execution, compromise of the Docker host or daemon, theft or corruption of wallet or Lightning secrets, malicious backup restoration that escapes its destination, and default exposure of sensitive internal services, subject to the host-access and trusted-repository exclusions above. Rate issues according to the actual attacker-controlled input, required operator action, default configuration, affected assets, and reliability. A dangerous result that requires a trusted root operator to deliberately supply arbitrary shell syntax is not by itself an injection vulnerability. Findings whose exploit prerequisites include existing attacker access to the host or a malicious repository are out of scope, not merely lower severity.
+Prioritize remotely reachable host command execution, compromise of the Docker host or daemon, theft or corruption of wallet or Lightning secrets, and default exposure of sensitive internal services, subject to the trust boundaries above. Rate issues according to the actual attacker-controlled input, required operator action, default configuration, affected assets, and reliability. A dangerous result that requires a trusted root operator to deliberately supply arbitrary shell syntax is not by itself an injection vulnerability. Findings that require existing attacker access to the host, a malicious repository, or restoration of an untrusted backup are out of scope.
 
 For each report, include the affected commit and source locations, deployment configuration, trust boundary, exact input path, a safe self-contained reproducer, expected versus observed behavior, and concrete impact. Prefer a focused regression test using mocked Docker commands and temporary directories, plus a minimal candidate patch. Group findings sharing one root cause and distinguish repository-owned configuration flaws from vulnerabilities in upstream images.
 
