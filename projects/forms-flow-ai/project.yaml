@@ -1,0 +1,19 @@
+repo: https://github.com/AOT-Technologies/forms-flow-ai#master
+primary_contact: opensource@aot-technologies.com
+auto_ccs:
+  - alex.antony@aot-technologies.com
+  - arun.s@aot-technologies.com
+  - salabh.n@aot-technologies.com
+
+
+# Reports go by email only; GitHub security advisories are turned off.
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+
+
+disabled: false
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
