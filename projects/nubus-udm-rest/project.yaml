@@ -1,0 +1,60 @@
+# Created from template at https://github.com/anthropics/oss-scanner/blob/main/templates/project.yaml
+
+repo: https://github.com/univention/univention-corporate-server#5.2-8
+primary_contact: oss-scanner@univention.de
+homepage: https://github.com/univention/nubus
+# The key of security@univention.de, as published in https://www.univention.de/.well-known/security.txt,
+# can also be used for oss-scanner@univention.de.
+# With a key, reports go to primary_contact only: auto_ccs isn't possible.
+pgp: |
+  -----BEGIN PGP PUBLIC KEY BLOCK-----
+
+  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
+  =N2eg
+  -----END PGP PUBLIC KEY BLOCK-----
+output_format:
+  email:
+    min_severity: low
+  github_security_advisory:
+    min_severity: none
+disabled: false
+# dockerfile:
+# threat_model:
+# report_guidelines:
+# patch_guidelines:
