@@ -1,0 +1,4 @@
+repo: https://github.com/dreamwidth/dreamwidth#main
+primary_contact: security@dreamwidth.org
+homepage: https://www.dreamwidth.org
+dockerfile: .devcontainer/Dockerfile
