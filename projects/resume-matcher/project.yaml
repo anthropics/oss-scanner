@@ -1,0 +1,9 @@
+# Resume Matcher: a self-hosted web app that tailors a resume to a job description with a local or hosted LLM.
+repo: https://github.com/srbhr/Resume-Matcher#main
+
+# The maintainer, at the address the project publishes in .github/CODE_OF_CONDUCT.md.
+primary_contact: srbh077@gmail.com
+
+homepage: https://resumematcher.fyi
+
+# The Dockerfile and threat_model.md are next to this file, so dockerfile: and threat_model: are omitted.
