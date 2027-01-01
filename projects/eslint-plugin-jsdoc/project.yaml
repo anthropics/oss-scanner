@@ -1,0 +1,7 @@
+repo: https://github.com/gajus/eslint-plugin-jsdoc#main
+primary_contact: suliman9000a@gmail.com
+homepage: https://github.com/gajus/eslint-plugin-jsdoc
+output_format:
+  email:
+    min_severity: medium
+disabled: false
