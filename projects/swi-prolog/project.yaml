@@ -1,0 +1,8 @@
+repo: https://github.com/SWI-Prolog/swipl-devel#master
+primary_contact: bugs@swi-prolog.org
+homepage: https://www.swi-prolog.org
+output_format:
+  email:
+    min_severity: high
+  github_security_advisory:
+    min_severity: none
