@@ -1,0 +1,10 @@
+repo: https://github.com/IsmaelMartinez/teams-for-linux#main
+primary_contact: ismaelmartinez@gmail.com
+homepage: https://ismaelmartinez.github.io/teams-for-linux/
+dockerfile: .oss-scanner/Dockerfile
+threat_model: .oss-scanner/threat_model.md
+output_format:
+  email:
+    min_severity: high
+  github_security_advisory:
+    min_severity: none
